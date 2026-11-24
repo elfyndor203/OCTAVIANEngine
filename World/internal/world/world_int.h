@@ -8,6 +8,7 @@ struct iOCT_world {
 
 	eOCT_componentDescription transform2DCache;
 	eOCT_componentKey transform2DKey;
+	eOCT_fieldTicket deltaTimeTicket;
 };
 
 extern iOCT_world iOCT_world_inst;

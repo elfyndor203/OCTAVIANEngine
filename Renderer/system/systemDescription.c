@@ -54,7 +54,7 @@ void system_register_RENDERER() {
     };
 
     eOCT_fieldRequest transform2D = {
-        .name = "globalTransform2D",
+        .name = "PUBLIC_FIELD_globalTransform2D",
         .type = eOCT_TYPE_MAT3,
         .ticketCache = &iOCT_renderer_inst.globalMatrix2DTicket,
         .optional = false,
@@ -76,19 +76,19 @@ void system_register_RENDERER() {
 
 void system_register_WINDOW() {
     eOCT_fieldDescription glfwKeys = {
-        .name = "glfwKeys",
+        .name = "PUBLIC_FIELD_glfwKeys",
         .providerType = eOCT_DATAPATTERN_EVENT,
         .offset = offsetof(iOCT_keyEvent, key),
         .type = eOCT_TYPE_INT64
     };
     eOCT_fieldDescription glfwKeyPress = {
-        .name = "glfwKeyPress",
+        .name = "PUBLIC_FIELD_glfwKeyPress",
         .providerType = eOCT_DATAPATTERN_EVENT,
         .offset = offsetof(iOCT_keyEvent, pressed),
         .type = eOCT_TYPE_BOOL8
     };
     eOCT_fieldDescription glfwKeyRelease = {
-        .name = "glfwKeyRelease",
+        .name = "PUBLIC_FIELD_glfwKeyRelease",
         .providerType = eOCT_DATAPATTERN_EVENT,
         .offset = offsetof(iOCT_keyEvent, released),
         .type = eOCT_TYPE_BOOL8
@@ -103,19 +103,19 @@ void system_register_WINDOW() {
     };
 
     eOCT_fieldDescription mouseButton = {
-        .name = "glfwMouseButton",
+        .name = "PUBLIC_FIELD_glfwMouseButton",
         .type = eOCT_TYPE_INT64,
         .offset = offsetof(iOCT_mouseButtonEvent, button),
         .providerType = eOCT_DATAPATTERN_EVENT
     };
     eOCT_fieldDescription mouseButtonPress = {
-        .name = "glfwMouseButtonPress",
+        .name = "PUBLIC_FIELD_glfwMouseButtonPress",
         .type = eOCT_TYPE_BOOL8,
         .offset = offsetof(iOCT_mouseButtonEvent, pressed),
         .providerType = eOCT_DATAPATTERN_EVENT
     };
     eOCT_fieldDescription mouseButtonRelease = {
-        .name = "glfwMouseButtonRelease",
+        .name = "PUBLIC_FIELD_glfwMouseButtonRelease",
         .type = eOCT_TYPE_BOOL8,
         .offset = offsetof(iOCT_mouseButtonEvent, released),
         .providerType = eOCT_DATAPATTERN_EVENT
@@ -150,7 +150,7 @@ void system_register_WINDOW() {
     // };
 
     eOCT_fieldDescription mouseScrollDelta = {
-        .name = "glfwMouseScrollDelta",
+        .name = "PUBLIC_FIELD_glfwMouseScrollDelta",
         .providerType = eOCT_DATAPATTERN_EVENT,
         .offset = offsetof(iOCT_mouseScrollEvent, yDelta),
         .type = eOCT_TYPE_FLOAT32
@@ -188,7 +188,7 @@ void system_register_WINDOW() {
         .providedField = cursorPos
     };
     eOCT_fieldRequest transform2D = {
-        .name = "globalTransform2D",
+        .name = "PUBLIC_FIELD_globalTransform2D",
         .optional = false,
         .ticketCache = &iOCT_windowSystem_inst.transform2DTicket,
         .type = eOCT_TYPE_MAT3,

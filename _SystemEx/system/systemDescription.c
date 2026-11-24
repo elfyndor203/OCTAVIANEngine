@@ -20,21 +20,21 @@ void system_register_systemEx() {
 			eOCT_fieldRequest widthReq = { "width", eOCT_TYPE_FLOAT32, NULL, true };
 			eOCT_fieldRequest mightNeed = { "depth", eOCT_TYPE_FLOAT32, NULL, true };
 			eOCT_fieldRequest keys = {
-				.name = "glfwKeys",
+				.name = "PUBLIC_FIELD_glfwKeys",
 				.type = eOCT_TYPE_INT64,
 				.optional = false,
 				.ticketCache = &iOCT_systemEx_inst.keyCache,
 				.providerType = eOCT_DATAPATTERN_EVENT
 			};
 			eOCT_fieldRequest keyPress = {
-				.name = "glfwKeyPress",
+				.name = "PUBLIC_FIELD_glfwKeyPress",
 				.type = eOCT_TYPE_BOOL8,
 				.optional = false,
 				.ticketCache = &iOCT_systemEx_inst.keyPressCache,
 				.providerType = eOCT_DATAPATTERN_EVENT
 			};
 			eOCT_fieldRequest keyRelease = {
-				.name = "glfwKeyRelease",
+				.name = "PUBLIC_FIELD_glfwKeyRelease",
 				.type = eOCT_TYPE_BOOL8,
 				.optional = false,
 				.ticketCache = &iOCT_systemEx_inst.keyReleaseCache,

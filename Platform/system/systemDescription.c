@@ -18,7 +18,7 @@ void system_register_PLATFORM() {
         .keyCacheLocation = &iOCT_platformSystem_inst.timeKey
     };
     eOCT_fieldDescription deltaTime = {
-        .name = "deltaFrameTime",
+        .name = "PUBLIC_FIELD_deltaFrameTime",
         .type = eOCT_TYPE_DOUBLE64,
         .providerType = eOCT_DATAPATTERN_SINGLE,
         .offset = 0

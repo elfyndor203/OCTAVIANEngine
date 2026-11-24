@@ -6,28 +6,28 @@
 
 void system_register_INPUT() {
     eOCT_fieldRequest key = {
-        .name = "glfwKeys",
+        .name = "PUBLIC_FIELD_glfwKeys",
         .type = eOCT_TYPE_INT64,
         .optional = false,
         .ticketCache = &iOCT_inputSystem_inst.keyTicket,
         .providerType = eOCT_DATAPATTERN_EVENT
     };
     eOCT_fieldRequest keyPress = {
-        .name = "glfwKeyPress",
+        .name = "PUBLIC_FIELD_glfwKeyPress",
         .type = eOCT_TYPE_BOOL8,
         .optional = false,
         .ticketCache = &iOCT_inputSystem_inst.keyPressTicket,
         .providerType = eOCT_DATAPATTERN_EVENT
     };
     eOCT_fieldRequest keyRelease = {
-        .name = "glfwKeyRelease",
+        .name = "PUBLIC_FIELD_glfwKeyRelease",
         .type = eOCT_TYPE_BOOL8,
         .optional = false,
         .ticketCache = &iOCT_inputSystem_inst.keyReleaseTicket,
         .providerType = eOCT_DATAPATTERN_EVENT,
     };
     eOCT_fieldRequest mouseButton = {
-        .name = "glfwMouseButton",
+        .name = "PUBLIC_FIELD_glfwMouseButton",
         .type = eOCT_TYPE_INT64,
         .optional = false,
         .ticketCache = &iOCT_inputSystem_inst.mouseButtonTicket,
@@ -35,7 +35,7 @@ void system_register_INPUT() {
         .groupName_opt = "mouseButtons"
     };
     eOCT_fieldRequest mouseButtonPress = {
-        .name = "glfwMouseButtonPress",
+        .name = "PUBLIC_FIELD_glfwMouseButtonPress",
         .type = eOCT_TYPE_BOOL8,
         .optional = false,
         .ticketCache = &iOCT_inputSystem_inst.mouseButtonPressTicket,
@@ -43,7 +43,7 @@ void system_register_INPUT() {
         .groupName_opt = "mouseButtons"
     };
     eOCT_fieldRequest mouseButtonRelease = {
-        .name = "glfwMouseButtonRelease",
+        .name = "PUBLIC_FIELD_glfwMouseButtonRelease",
         .type = eOCT_TYPE_BOOL8,
         .optional = false,
         .ticketCache = &iOCT_inputSystem_inst.mouseButtonReleaseTicket,
@@ -65,7 +65,7 @@ void system_register_INPUT() {
     //     .providerType = eOCT_DATAPATTERN_EVENT
     // };
     eOCT_fieldRequest mouseScroll = {
-        .name = "glfwMouseScrollDelta",
+        .name = "PUBLIC_FIELD_glfwMouseScrollDelta",
         .type = eOCT_TYPE_FLOAT32,
         .optional = false,
         .ticketCache = &iOCT_inputSystem_inst.mouseScrollTicket,
@@ -78,7 +78,7 @@ void system_register_INPUT() {
     //     .ticketCache = &iOCT_inputSystem_inst.cameraMatrixTicket
     // };
     eOCT_fieldRequest deltaTime = {
-        .name = "deltaFrameTime",
+        .name = "PUBLIC_FIELD_deltaFrameTime",
         .type = eOCT_TYPE_DOUBLE64,
         .optional = false,
         .ticketCache = &iOCT_inputSystem_inst.deltaTimeTicket,
