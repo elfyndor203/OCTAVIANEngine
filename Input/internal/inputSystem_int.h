@@ -26,6 +26,16 @@ struct iOCT_inputSystem {
 
 
     eOCT_singleKey TEMP_OCT_JUPDATESINGLEKEY;
+    eOCT_singleKey keyPress_W_key;
+    eOCT_singleKey keyRelease_W_key;
+    eOCT_singleKey keyPress_A_key;
+    eOCT_singleKey keyRelease_A_key;
+    eOCT_singleKey keyPress_S_key;
+    eOCT_singleKey keyRelease_S_key;
+    eOCT_singleKey keyPress_D_key;
+    eOCT_singleKey keyRelease_D_key;
+    eOCT_singleKey keyPress_SPACE_key;
+    eOCT_singleKey keyRelease_SPACE_key;
 };
 
 extern iOCT_inputSystem iOCT_inputSystem_inst;

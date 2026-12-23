@@ -4,12 +4,17 @@
 #include "inputSystem_int.h"
 #include "interact/interactBox2D_int.h"
 
-void TEMP_OCT_keyEventCallback(void* dataLoc) {
+void TEMP_OCT_keyPressCallback(void* dataLoc) {
     OCT_BUTTON* button = (OCT_BUTTON*)dataLoc;
     printf("Button pressed!!!!! Value: %d\n", *(int*)dataLoc);
 }
+void TEMP_OCT_keyReleaseCallback(void* dataLoc) {
+    OCT_BUTTON* button = (OCT_BUTTON*)dataLoc;
+    printf("Button released!!!!! Value: %d\n", *(int*)dataLoc);
+}
 
 void system_register_INPUT() {
+#pragma region glfw
     eOCT_fieldRequest key = {
         .name = "glfwKeys",
         .type = eOCT_TYPE_INT64,
@@ -55,21 +60,164 @@ void system_register_INPUT() {
         .providerType = eOCT_DATAPATTERN_EVENT,
         .groupName_opt = "mouseButtons"
     };
+#pragma endregion
 
-    eOCT_fieldDescription TEMP_OCT_JKEYUPDATEFIELD = {
-        .name = "TEMP_OCT_JUPDATEFIELD",
-        .type = eOCT_TYPE_INT64,    // need to change to AorB
+#pragma region keys
+    // W
+    eOCT_fieldDescription keyPress_W_field = {
+        .name = "eOCT_FIELD_KEYPRESS_W",
+        .type = eOCT_TYPE_BOOL8,
         .offset = 0,
         .providerType = eOCT_DATAPATTERN_SINGLE,
-        .onWrite_opt = TEMP_OCT_keyEventCallback
+        .onWrite_opt = TEMP_OCT_keyPressCallback
+    };
+    eOCT_singleDescription keyPress_W_single = {
+        .name = "eOCT_SINGLE_KEYPRESS_W",
+        .global = true,
+        .providedField = keyPress_W_field,
+        .keyCacheLocation = &iOCT_inputSystem_inst.keyPress_W_key,
+    };
+    eOCT_fieldDescription keyRelease_W_field = {
+        .name = "eOCT_FIELD_KEYRELEASE_W",
+        .type = eOCT_TYPE_BOOL8,
+        .offset = 0,
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .onWrite_opt = TEMP_OCT_keyReleaseCallback
+    };
+    eOCT_singleDescription keyRelease_W_single = {
+        .name = "eOCT_SINGLE_KEYRELEASE_W",
+        .global = true,
+        .providedField = keyRelease_W_field,
+        .keyCacheLocation = &iOCT_inputSystem_inst.keyRelease_W_key,
+    };
+        // A
+    eOCT_fieldDescription keyPress_A_field = {
+        .name = "eOCT_FIELD_KEYPRESS_A",
+        .type = eOCT_TYPE_BOOL8,
+        .offset = 0,
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .onWrite_opt = TEMP_OCT_keyPressCallback
+    };
+    eOCT_singleDescription keyPress_A_single = {
+        .name = "eOCT_SINGLE_KEYPRESS_A",
+        .global = true,
+        .providedField = keyPress_A_field,
+        .keyCacheLocation = &iOCT_inputSystem_inst.keyPress_A_key,
+    };
+    eOCT_fieldDescription keyRelease_A_field = {
+        .name = "eOCT_FIELD_KEYRELEASE_A",
+        .type = eOCT_TYPE_BOOL8,
+        .offset = 0,
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .onWrite_opt = TEMP_OCT_keyReleaseCallback
+    };
+    eOCT_singleDescription keyRelease_A_single = {
+        .name = "eOCT_SINGLE_KEYRELEASE_A",
+        .global = true,
+        .providedField = keyRelease_A_field,
+        .keyCacheLocation = &iOCT_inputSystem_inst.keyRelease_A_key,
+    };
+    // S
+    eOCT_fieldDescription keyPress_S_field = {
+        .name = "eOCT_FIELD_KEYPRESS_S",
+        .type = eOCT_TYPE_BOOL8,
+        .offset = 0,
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .onWrite_opt = TEMP_OCT_keyPressCallback
+    };
+    eOCT_singleDescription keyPress_S_single = {
+        .name = "eOCT_SINGLE_KEYPRESS_S",
+        .global = true,
+        .providedField = keyPress_S_field,
+        .keyCacheLocation = &iOCT_inputSystem_inst.keyPress_S_key,
+    };
+    eOCT_fieldDescription keyRelease_S_field = {
+        .name = "eOCT_FIELD_KEYRELEASE_S",
+        .type = eOCT_TYPE_BOOL8,
+        .offset = 0,
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .onWrite_opt = TEMP_OCT_keyReleaseCallback
+    };
+    eOCT_singleDescription keyRelease_S_single = {
+        .name = "eOCT_SINGLE_KEYRELEASE_S",
+        .global = true,
+        .providedField = keyRelease_S_field,
+        .keyCacheLocation = &iOCT_inputSystem_inst.keyRelease_S_key,
     };
 
-    eOCT_singleDescription TEMP_OCT_JUPDATESINGLE = {
-        .name = "TEMP_OCT_JUPDATESINGLE",
-        .global = true,
-        .keyCacheLocation = &iOCT_inputSystem_inst.TEMP_OCT_JUPDATESINGLEKEY,
-        .providedField = TEMP_OCT_JKEYUPDATEFIELD
+    // D
+    eOCT_fieldDescription keyPress_D_field = {
+        .name = "eOCT_FIELD_KEYPRESS_D",
+        .type = eOCT_TYPE_BOOL8,
+        .offset = 0,
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .onWrite_opt = TEMP_OCT_keyPressCallback
     };
+    eOCT_singleDescription keyPress_D_single = {
+        .name = "eOCT_SINGLE_KEYPRESS_D",
+        .global = true,
+        .providedField = keyPress_D_field,
+        .keyCacheLocation = &iOCT_inputSystem_inst.keyPress_D_key,
+    };
+    eOCT_fieldDescription keyRelease_D_field = {
+        .name = "eOCT_FIELD_KEYRELEASE_D",
+        .type = eOCT_TYPE_BOOL8,
+        .offset = 0,
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .onWrite_opt = TEMP_OCT_keyReleaseCallback
+    };
+    eOCT_singleDescription keyRelease_D_single = {
+        .name = "eOCT_SINGLE_KEYRELEASE_D",
+        .global = true,
+        .providedField = keyRelease_D_field,
+        .keyCacheLocation = &iOCT_inputSystem_inst.keyRelease_D_key,
+    };
+
+    // Space
+    eOCT_fieldDescription keyPress_SPACE_field = {
+        .name = "eOCT_FIELD_KEYPRESS_SPACE",
+        .type = eOCT_TYPE_BOOL8,
+        .offset = 0,
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .onWrite_opt = TEMP_OCT_keyPressCallback
+    };
+    eOCT_singleDescription keyPress_SPACE_single = {
+        .name = "eOCT_SINGLE_KEYPRESS_SPACE",
+        .global = true,
+        .providedField = keyPress_SPACE_field,
+        .keyCacheLocation = &iOCT_inputSystem_inst.keyPress_SPACE_key,
+    };
+    eOCT_fieldDescription keyRelease_SPACE_field = {
+        .name = "eOCT_FIELD_KEYRELEASE_SPACE",
+        .type = eOCT_TYPE_BOOL8,
+        .offset = 0,
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .onWrite_opt = TEMP_OCT_keyReleaseCallback
+    };
+    eOCT_singleDescription keyRelease_SPACE_single = {
+        .name = "eOCT_SINGLE_KEYRELEASE_SPACE",
+        .global = true,
+        .providedField = keyRelease_SPACE_field,
+        .keyCacheLocation = &iOCT_inputSystem_inst.keyRelease_SPACE_key,
+    };
+
+    #pragma endregion
+
+
+    // eOCT_fieldDescription TEMP_OCT_JKEYUPDATEFIELD = {
+    //     .name = "TEMP_OCT_JUPDATEFIELD",
+    //     .type = eOCT_TYPE_INT64,    // need to change to AorB
+    //     .offset = 0,
+    //     .providerType = eOCT_DATAPATTERN_SINGLE,
+    //     .onWrite_opt = TEMP_OCT_keyEventCallback
+    // };
+    //
+    // eOCT_singleDescription TEMP_OCT_JUPDATESINGLE = {
+    //     .name = "TEMP_OCT_JUPDATESINGLE",
+    //     .global = true,
+    //     .keyCacheLocation = &iOCT_inputSystem_inst.TEMP_OCT_JUPDATESINGLEKEY,
+    //     .providedField = TEMP_OCT_JKEYUPDATEFIELD
+    // };
     // eOCT_eventDescription TEMP_OCT_JUPDATEEVENT = {
     //     .name = "TEMP_OCT_JUPDATEEVENT",
     //     .keyCacheLocation = &iOCT_inputSystem_inst.TEMP_OCT_JUPDATEEVENTKEY,
@@ -127,7 +275,11 @@ void system_register_INPUT() {
         .providedComponents = eOCT_generateComponentDescriptionPool(1, interactBox, eOCT_END_COMPONENTS),
         .providedDataPools = eOCT_POOL_EMPTY,
         .providedEvents = eOCT_POOL_EMPTY,
-        .providedSingles = eOCT_generateSingleDescriptionPool(1, TEMP_OCT_JUPDATESINGLE, eOCT_END_SINGLES),
+        .providedSingles = eOCT_generateSingleDescriptionPool(10, keyPress_W_single, keyRelease_W_single,
+                                                              keyPress_A_single, keyRelease_A_single,
+                                                              keyPress_S_single, keyRelease_S_single,
+                                                              keyPress_D_single,keyRelease_D_single,
+                                                              keyPress_SPACE_single, keyRelease_SPACE_single, eOCT_END_SINGLES),
         .requestedFields = eOCT_generateFieldRequestPool(8, key, keyPress, keyRelease, mouseButton, mouseButtonPress, mouseButtonRelease, mouseScroll, deltaTime, eOCT_END_REQUESTS),
         .systemInitFx = system_init_INPUT
     };

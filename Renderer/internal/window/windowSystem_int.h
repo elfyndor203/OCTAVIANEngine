@@ -31,7 +31,16 @@ struct iOCT_windowSystem {
 	// OCT_vec2 cursorPos;
 	// OCT_vec2 cursorDelta;
 	// OCT_vec2 scrollDelta;
-	eOCT_fieldTicket TEMP_OCT_JUPDATEFIELDTICKET;
+	eOCT_fieldTicket keyPress_W_ticket;
+	eOCT_fieldTicket keyRelease_W_ticket;
+	eOCT_fieldTicket keyPress_A_ticket;
+	eOCT_fieldTicket keyRelease_A_ticket;
+	eOCT_fieldTicket keyPress_S_ticket;
+	eOCT_fieldTicket keyRelease_S_ticket;
+	eOCT_fieldTicket keyPress_D_ticket;
+	eOCT_fieldTicket keyRelease_D_ticket;
+	eOCT_fieldTicket keyPress_SPACE_ticket;
+	eOCT_fieldTicket keyRelease_SPACE_ticket;
 };
 
 extern iOCT_windowSystem iOCT_windowSystem_inst;

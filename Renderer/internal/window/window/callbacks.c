@@ -29,13 +29,13 @@ void iOCT_window_keyCallback(GLFWwindow* window, int key, int scancode, int acti
 
     eOCT_event_broadcastGlobal(iOCT_windowSystem_inst.keyEventKey, &keyEvent);
 
-    if (key == GLFW_KEY_J && action == GLFW_PRESS) {
-        void* writer = TEMP_OCT_field_startWrite(iOCT_windowSystem_inst.TEMP_OCT_JUPDATEFIELDTICKET);
-        int* data = (int*)writer;
-        *data = 3;
-        printf("J, %d\n", *data);
+    if (key == GLFW_KEY_W && action == GLFW_PRESS) {
+        void* writer = TEMP_OCT_field_startWrite(iOCT_windowSystem_inst.keyPress_W_ticket);
+        bool* data = (bool*)writer;
+        *data = true;
+        printf("W\n");
 
-        TEMP_OCT_field_endWrite(iOCT_windowSystem_inst.TEMP_OCT_JUPDATEFIELDTICKET, writer);
+        TEMP_OCT_field_endWrite(iOCT_windowSystem_inst.keyPress_W_ticket, writer);
     }
 }
 

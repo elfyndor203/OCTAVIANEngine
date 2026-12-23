@@ -196,13 +196,100 @@ void system_register_WINDOW() {
     };
 
 
-    eOCT_fieldRequest TEMP_OCT_JUPDATEFIELDREQ = {
-        .name = "TEMP_OCT_JUPDATEFIELD",
-        .optional = false,
+    // eOCT_fieldRequest TEMP_OCT_JUPDATEFIELDREQ = {
+    //     .name = "TEMP_OCT_JUPDATEFIELD",
+    //     .optional = false,
+    //     .providerType = eOCT_DATAPATTERN_SINGLE,
+    //     .ticketCache = &iOCT_windowSystem_inst.TEMP_OCT_JUPDATEFIELDTICKET,
+    //     .type = eOCT_TYPE_INT64
+    // };
+
+#pragma region keyRequests
+    // W
+    eOCT_fieldRequest keyPress_W = {
+        .name = "eOCT_FIELD_KEYPRESS_W",
         .providerType = eOCT_DATAPATTERN_SINGLE,
-        .ticketCache = &iOCT_windowSystem_inst.TEMP_OCT_JUPDATEFIELDTICKET,
-        .type = eOCT_TYPE_INT64
+        .ticketCache = &iOCT_windowSystem_inst.keyPress_W_ticket,
+        .optional = false,
+        .type = eOCT_TYPE_BOOL8
     };
+
+    eOCT_fieldRequest keyRelease_W = {
+        .name = "eOCT_FIELD_KEYRELEASE_W",
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .ticketCache = &iOCT_windowSystem_inst.keyRelease_W_ticket,
+        .optional = false,
+        .type = eOCT_TYPE_BOOL8
+    };
+    // A
+    eOCT_fieldRequest keyPress_A = {
+        .name = "eOCT_FIELD_KEYPRESS_A",
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .ticketCache = &iOCT_windowSystem_inst.keyPress_A_ticket,
+        .optional = false,
+        .type = eOCT_TYPE_BOOL8
+    };
+
+    eOCT_fieldRequest keyRelease_A = {
+        .name = "eOCT_FIELD_KEYRELEASE_A",
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .ticketCache = &iOCT_windowSystem_inst.keyRelease_A_ticket,
+        .optional = false,
+        .type = eOCT_TYPE_BOOL8
+    };
+
+    // S
+    eOCT_fieldRequest keyPress_S = {
+        .name = "eOCT_FIELD_KEYPRESS_S",
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .ticketCache = &iOCT_windowSystem_inst.keyPress_S_ticket,
+        .optional = false,
+        .type = eOCT_TYPE_BOOL8
+    };
+
+    eOCT_fieldRequest keyRelease_S = {
+        .name = "eOCT_FIELD_KEYRELEASE_S",
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .ticketCache = &iOCT_windowSystem_inst.keyRelease_S_ticket,
+        .optional = false,
+        .type = eOCT_TYPE_BOOL8
+    };
+
+    // D
+    eOCT_fieldRequest keyPress_D = {
+        .name = "eOCT_FIELD_KEYPRESS_D",
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .ticketCache = &iOCT_windowSystem_inst.keyPress_D_ticket,
+        .optional = false,
+        .type = eOCT_TYPE_BOOL8
+    };
+
+    eOCT_fieldRequest keyRelease_D = {
+        .name = "eOCT_FIELD_KEYRELEASE_D",
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .ticketCache = &iOCT_windowSystem_inst.keyRelease_D_ticket,
+        .optional = false,
+        .type = eOCT_TYPE_BOOL8
+    };
+
+    // Space
+    eOCT_fieldRequest keyPress_SPACE = {
+        .name = "eOCT_FIELD_KEYPRESS_SPACE",
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .ticketCache = &iOCT_windowSystem_inst.keyPress_SPACE_ticket,
+        .optional = false,
+        .type = eOCT_TYPE_BOOL8
+    };
+
+    eOCT_fieldRequest keyRelease_SPACE = {
+        .name = "eOCT_FIELD_KEYRELEASE_SPACE",
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .ticketCache = &iOCT_windowSystem_inst.keyRelease_SPACE_ticket,
+        .optional = false,
+        .type = eOCT_TYPE_BOOL8
+    };
+#pragma endregion
+
 
     eOCT_systemDescription windowSystem = {
         .name = "Window",
@@ -210,7 +297,11 @@ void system_register_WINDOW() {
         .providedComponents = eOCT_POOL_EMPTY,
         .providedEvents = eOCT_generateEventDescriptionPool(3, keyEvents, mouseButtonEvents, mouseScrollEvents, eOCT_END_EVENTS),
         .providedSingles = eOCT_generateSingleDescriptionPool(1, cursorPosSingle, eOCT_END_SINGLES),
-        .requestedFields = eOCT_generateFieldRequestPool(2, transform2D, TEMP_OCT_JUPDATEFIELDREQ, eOCT_END_REQUESTS),
+        .requestedFields = eOCT_generateFieldRequestPool(11, transform2D, keyPress_W, keyRelease_W,
+                                                                                keyPress_A, keyRelease_A,
+                                                                                keyPress_S, keyRelease_S,
+                                                                                keyPress_D, keyRelease_D,
+                                                                                keyPress_SPACE, keyRelease_SPACE, eOCT_END_REQUESTS),
         .systemInitFx = system_init_WINDOW
     };
 
