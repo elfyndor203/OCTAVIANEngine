@@ -8,11 +8,14 @@
 #define eOCT_END_FIELDS ((eOCT_fieldDescription){.name = "FIELD_DESCRIPTION_END"})
 #define eOCT_END_REQUESTS ((eOCT_fieldRequest){.name = "FIELD_REQUEST_END"})
 
+typedef void (*eOCT_fieldTrigger)(void* ptrToUpdated);
+
 struct eOCT_fieldDescription {
     const char* name;
     eOCT_dataTypes type;	// standard field types defined in fields.h
     size_t offset;			// offset from the start of the component struct
     eOCT_dataPattern providerType;
+    eOCT_fieldTrigger onWrite_opt;
 
     OCT_index providerIndex_reg;
     bool global_reg;
@@ -42,6 +45,8 @@ struct eOCT_fieldTicket {
 
     bool global;
     eOCT_pool* globalPool;
+
+    eOCT_fieldTrigger onWrite;
 };
 
 struct eOCT_requestGroup {
@@ -55,5 +60,9 @@ eOCT_pool eOCT_generateFieldRequestPool(OCT_index total, eOCT_fieldRequest reque
 
 eOCT_pool* eOCT_field_getSourcePool(OCT_global contextHandle, eOCT_fieldTicket fieldTicket);
 void* eOCT_field_read(eOCT_fieldTicket fieldTicket, OCT_index entryIndex, OCT_global contextHandle);
+
+void* TEMP_OCT_FIELDS_RESERVE_WRITE_ADDRESS();
+void* TEMP_OCT_field_startWrite(eOCT_fieldTicket ticket);
+void TEMP_OCT_field_endWrite(eOCT_fieldTicket ticket, void* writer);
 
 

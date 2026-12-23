@@ -45,6 +45,8 @@ void init_OCT_registry_init() {
 	iOCT_registry_inst.fieldGroups_free = eOCT_pool_open(OCT_ID_REGISTRY, eOCT_POOL_CAPACITY_DEFAULT, sizeof(eOCT_fieldRequest));
 	iOCT_registry_inst.success = true;
 
+
+	iOCT_registry_inst.TEMP_OCT_WRITER = TEMP_OCT_FIELDS_RESERVE_WRITE_ADDRESS();
 	printf("| Registry initialized\n");
 }
 void init_OCT_registry_distributeTickets() {
@@ -457,6 +459,8 @@ static void iOCT_registry_distributeFields() {
 				ticket->offsetFromStruct = match.offset;
 				ticket->providerTypeIndex = match.providerIndex_reg;
 				ticket->globalPool = iOCT_registry_findGlobalPool(match);
+
+				ticket->onWrite = match.onWrite_opt;	// TEMP_OCT
 
 				request->fulfilled_reg = true;
 				request->global_reg = match.global_reg;

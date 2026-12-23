@@ -194,13 +194,23 @@ void system_register_WINDOW() {
         .type = eOCT_TYPE_MAT3,
         .providerType = eOCT_DATAPATTERN_COMPONENT
     };
+
+
+    eOCT_fieldRequest TEMP_OCT_JUPDATEFIELDREQ = {
+        .name = "TEMP_OCT_JUPDATEFIELD",
+        .optional = false,
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .ticketCache = &iOCT_windowSystem_inst.TEMP_OCT_JUPDATEFIELDTICKET,
+        .type = eOCT_TYPE_INT64
+    };
+
     eOCT_systemDescription windowSystem = {
         .name = "Window",
         .providedDataPools = eOCT_POOL_EMPTY,
         .providedComponents = eOCT_POOL_EMPTY,
         .providedEvents = eOCT_generateEventDescriptionPool(3, keyEvents, mouseButtonEvents, mouseScrollEvents, eOCT_END_EVENTS),
         .providedSingles = eOCT_generateSingleDescriptionPool(1, cursorPosSingle, eOCT_END_SINGLES),
-        .requestedFields = eOCT_generateFieldRequestPool(1, transform2D, eOCT_END_REQUESTS),
+        .requestedFields = eOCT_generateFieldRequestPool(2, transform2D, TEMP_OCT_JUPDATEFIELDREQ, eOCT_END_REQUESTS),
         .systemInitFx = system_init_WINDOW
     };
 

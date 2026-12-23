@@ -7,6 +7,9 @@
 
 struct eOCT_eventDescription { // for cross module communication, but what about for the user __NOTE__
     const char* name;
+
+    eOCT_fieldDescription providedField;
+
     size_t stride;
     eOCT_pool providedFields;
     eOCT_eventKey* keyCacheLocation;
@@ -22,6 +25,7 @@ struct eOCT_eventKey {
     eOCT_pool* globalEventPool;
     eOCT_pool* globalCallbackPool;
 };
+
 
 eOCT_pool eOCT_generateEventDescriptionPool(OCT_index total, eOCT_eventDescription description1, ...);
 eOCT_pool* eOCT_event_getPoolGlobal(eOCT_eventKey eventKey, eOCT_pool** callbackPoolOut);

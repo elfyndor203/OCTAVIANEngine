@@ -23,6 +23,9 @@ struct iOCT_inputSystem {
     float mouseScrollDelta;
 
     eOCT_pool buttonStates;
+
+
+    eOCT_singleKey TEMP_OCT_JUPDATESINGLEKEY;
 };
 
 extern iOCT_inputSystem iOCT_inputSystem_inst;

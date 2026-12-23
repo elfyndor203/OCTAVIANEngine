@@ -4,6 +4,11 @@
 #include "inputSystem_int.h"
 #include "interact/interactBox2D_int.h"
 
+void TEMP_OCT_keyEventCallback(void* dataLoc) {
+    OCT_BUTTON* button = (OCT_BUTTON*)dataLoc;
+    printf("Button pressed!!!!! Value: %d\n", *(int*)dataLoc);
+}
+
 void system_register_INPUT() {
     eOCT_fieldRequest key = {
         .name = "glfwKeys",
@@ -50,6 +55,28 @@ void system_register_INPUT() {
         .providerType = eOCT_DATAPATTERN_EVENT,
         .groupName_opt = "mouseButtons"
     };
+
+    eOCT_fieldDescription TEMP_OCT_JKEYUPDATEFIELD = {
+        .name = "TEMP_OCT_JUPDATEFIELD",
+        .type = eOCT_TYPE_INT64,    // need to change to AorB
+        .offset = 0,
+        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .onWrite_opt = TEMP_OCT_keyEventCallback
+    };
+
+    eOCT_singleDescription TEMP_OCT_JUPDATESINGLE = {
+        .name = "TEMP_OCT_JUPDATESINGLE",
+        .global = true,
+        .keyCacheLocation = &iOCT_inputSystem_inst.TEMP_OCT_JUPDATESINGLEKEY,
+        .providedField = TEMP_OCT_JKEYUPDATEFIELD
+    };
+    // eOCT_eventDescription TEMP_OCT_JUPDATEEVENT = {
+    //     .name = "TEMP_OCT_JUPDATEEVENT",
+    //     .keyCacheLocation = &iOCT_inputSystem_inst.TEMP_OCT_JUPDATEEVENTKEY,
+    //     .global = true,
+    //     .providedFields = eOCT_generateFieldDescriptionPool(1, TEMP_OCT_JKEYUPDATEFIELD, eOCT_END_FIELDS),
+    //     .updateCallback = TEMP_OCT_keyEventCallback
+    // };
     // eOCT_fieldRequest mouseMoveX = {
     //     .name = "glfwMouseXPos",
     //     .type = eOCT_DATATYPE_FLOAT32,
@@ -100,6 +127,7 @@ void system_register_INPUT() {
         .providedComponents = eOCT_generateComponentDescriptionPool(1, interactBox, eOCT_END_COMPONENTS),
         .providedDataPools = eOCT_POOL_EMPTY,
         .providedEvents = eOCT_POOL_EMPTY,
+        .providedSingles = eOCT_generateSingleDescriptionPool(1, TEMP_OCT_JUPDATESINGLE, eOCT_END_SINGLES),
         .requestedFields = eOCT_generateFieldRequestPool(8, key, keyPress, keyRelease, mouseButton, mouseButtonPress, mouseButtonRelease, mouseScroll, deltaTime, eOCT_END_REQUESTS),
         .systemInitFx = system_init_INPUT
     };

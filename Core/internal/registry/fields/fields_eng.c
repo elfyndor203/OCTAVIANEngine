@@ -1,6 +1,7 @@
 #include "../../../engine/registry/fields/fields_eng.h"
 
 #include "registry/registry_eng.h"
+#include "registry/registry_int.h"
 
 #include <stdbool.h>
 #include <string.h>
@@ -8,6 +9,7 @@
 #include <inttypes.h>
 #include <assert.h>
 #include <stdarg.h>
+#include <stdlib.h>
 
 #include "ECS/ECS_int.h"
 #include "ECS/entityContexts/entityContexts_int.h"
@@ -137,4 +139,25 @@ void* eOCT_field_read(eOCT_fieldTicket fieldTicket, OCT_index entryIndex, OCT_gl
 	}
 	void* fieldLoc = eOCT_pool_access(sourcePool, actualIndex, fieldTicket.offsetFromStruct);
 	return fieldLoc;
+}
+
+void* TEMP_OCT_FIELDS_RESERVE_WRITE_ADDRESS() {
+	void* writer = calloc(1, sizeof(void*));
+	return writer;
+}
+
+void* TEMP_OCT_field_startWrite(eOCT_fieldTicket ticket) {
+	assert(ticket.global && ticket.providerType == eOCT_DATAPATTERN_SINGLE);
+	iOCT_registry_inst.TEMP_OCT_WRITER = eOCT_field_read(ticket, 0, OCT_GLOBAL_NULL);
+	return iOCT_registry_inst.TEMP_OCT_WRITER;
+}
+
+void TEMP_OCT_field_endWrite(eOCT_fieldTicket ticket, void* writer) {
+	assert(writer == iOCT_registry_inst.TEMP_OCT_WRITER);
+
+	if (ticket.onWrite) {
+		ticket.onWrite(writer);
+	}
+
+	memset(iOCT_registry_inst.TEMP_OCT_WRITER, 0, sizeof(void*));
 }

@@ -31,6 +31,7 @@ struct iOCT_windowSystem {
 	// OCT_vec2 cursorPos;
 	// OCT_vec2 cursorDelta;
 	// OCT_vec2 scrollDelta;
+	eOCT_fieldTicket TEMP_OCT_JUPDATEFIELDTICKET;
 };
 
 extern iOCT_windowSystem iOCT_windowSystem_inst;

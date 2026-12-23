@@ -20,6 +20,8 @@ struct iOCT_registry {
 	eOCT_pool fields;	  // field copies
 
 	bool success;
+
+	void* TEMP_OCT_WRITER;
 };
 
 extern iOCT_registry iOCT_registry_inst;
