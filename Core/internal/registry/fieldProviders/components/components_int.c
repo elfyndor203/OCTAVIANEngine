@@ -1,6 +1,6 @@
 #include "components_int.h"
 
-#include "../../entities/entities_int.h"
+#include "ECS/entities/entities_int.h"
 
 void* iOCT_component_get(iOCT_entityContext* context, OCT_index entityIndex, OCT_index componentTypeIndex) {	// actual access logic
     OCT_index* entityBase = iOCT_entity_get(context, entityIndex);

@@ -1,7 +1,7 @@
 #pragma once
-#include "../types_eng.h"
+#include "registry/types_eng.h"
 
-#include "../dataTypes_eng.h"
+#include "registry/dataTypes_eng.h"
 #include "layout/types.h"
 #include "utilities/utilities_eng.h"
 
@@ -55,10 +55,20 @@ struct eOCT_requestGroup {
     OCT_index providerIndex_reg;
 };
 
+///
+/// @param total Total number of fields being declared
+/// @param description1 List of declared fields
+/// @param ... Pass eOCT_END_FIELDS to flag the end
+/// @return An OCT pool of field descriptions for an eOCT_systemDescription
 eOCT_pool eOCT_generateFieldDescriptionPool(OCT_index total, eOCT_fieldDescription description1, ...);
+
+///
+/// @param total Total number of fields being requested
+/// @param request1 List of requested fields
+/// @param ... Pass eOCT_END_REQUESTS to flag the end
+/// @return An OCT pool of field descriptions for an eOCT_systemDescription
 eOCT_pool eOCT_generateFieldRequestPool(OCT_index total, eOCT_fieldRequest request1, ...);
 
-eOCT_pool* eOCT_field_getSourcePool(OCT_global contextHandle, eOCT_fieldTicket fieldTicket);
 void* eOCT_field_read(eOCT_fieldTicket fieldTicket, OCT_index entryIndex, OCT_global contextHandle);
 
 // void* TEMP_OCT_FIELDS_RESERVE_WRITE_ADDRESS();

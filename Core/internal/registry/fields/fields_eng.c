@@ -1,4 +1,5 @@
-#include "../../../engine/registry/fields/fields_eng.h"
+#include "registry/fields/fields_eng.h"
+#include "registry/fields/fields_int.h"
 
 #include "registry/registry_eng.h"
 #include "registry/registry_int.h"
@@ -88,35 +89,6 @@ eOCT_pool eOCT_generateFieldRequestPool(OCT_index total, eOCT_fieldRequest reque
 	return pool;
 }
 
-eOCT_pool* eOCT_field_getSourcePool(OCT_global contextHandle, eOCT_fieldTicket fieldTicket) {
-	if (fieldTicket.global && fieldTicket.globalPool) {
-		return fieldTicket.globalPool;
-	}
-
-	if (fieldTicket.providerType == eOCT_FIELDPROVIDER_COMPONENT) {
-		iOCT_entityContext* context = iOCT_entityContext_get(contextHandle.objectID);
-		eOCT_pool* componentPool = &((eOCT_pool*)context->components.array)[fieldTicket.providerTypeIndex];
-		return componentPool;
-	}
-
-	if (fieldTicket.providerType == eOCT_FIELDPROVIDER_DATAPOOL) {
-		OCT_ERROR_LOG(OCT_EXIT_NOT_YET_IMPLEMENTED, "Data pools are being updated\n");
-		return NULL;
-	}
-
-	if (fieldTicket.providerType == eOCT_FIELDPROVIDER_EVENT) {
-		OCT_ERROR_LOG(OCT_EXIT_NOT_YET_IMPLEMENTED, "Context events not yet implemented");
-		return NULL;
-	}
-
-	if (fieldTicket.providerType == eOCT_FIELDPROVIDER_SINGLE) {
-		OCT_ERROR_LOG(OCT_EXIT_NOT_YET_IMPLEMENTED, "Context singles are not yet implemented\n");
-		return NULL;
-	}
-
-	return NULL;
-}
-
 void* eOCT_field_read(eOCT_fieldTicket fieldTicket, OCT_index entryIndex, OCT_global contextHandle) {
 	eOCT_pool* sourcePool;
 	OCT_index actualIndex;
@@ -124,7 +96,7 @@ void* eOCT_field_read(eOCT_fieldTicket fieldTicket, OCT_index entryIndex, OCT_gl
 		sourcePool = fieldTicket.globalPool;
 	}
 	else {
-		sourcePool = eOCT_field_getSourcePool(contextHandle, fieldTicket);
+		sourcePool = iOCT_field_getSourcePool(contextHandle, fieldTicket);
 	}
 
 	if (fieldTicket.providerType == eOCT_FIELDPROVIDER_SINGLE) {

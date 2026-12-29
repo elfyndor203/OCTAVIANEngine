@@ -15,10 +15,10 @@
 #include "ECS/entity_eng.h"
 #include "ECS/ECS_eng.h"
 #include "ECS/types_eng.h"
-#include "ECS/dataPatterns/components_eng.h"
-#include "ECS/dataPatterns/dataPools_eng.h"
-#include "ECS/dataPatterns/events_eng.h"
-#include "ECS/dataPatterns/singles_eng.h"
+#include "registry/fieldProviders/components_eng.h"
+#include "registry/fieldProviders/dataPools_eng.h"
+#include "registry/fieldProviders/events_eng.h"
+#include "registry/fieldProviders/singles_eng.h"
 
 #include "globals/globals_eng.h"
 
