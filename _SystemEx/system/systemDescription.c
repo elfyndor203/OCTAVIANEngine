@@ -23,21 +23,21 @@ void system_register_systemEx() {
 				.name = "glfwKeys",
 				.type = eOCT_TYPE_INT64,
 				.optional = false,
-				.ticketCache = &iOCT_systemEx_inst.keyCache,
+				.ticketDestination = &iOCT_systemEx_inst.keyCache,
 				.providerType = eOCT_FIELDPROVIDER_EVENT
 			};
 			eOCT_fieldRequest keyPress = {
 				.name = "glfwKeyPress",
 				.type = eOCT_TYPE_BOOL8,
 				.optional = false,
-				.ticketCache = &iOCT_systemEx_inst.keyPressCache,
+				.ticketDestination = &iOCT_systemEx_inst.keyPressCache,
 				.providerType = eOCT_FIELDPROVIDER_EVENT
 			};
 			eOCT_fieldRequest keyRelease = {
 				.name = "glfwKeyRelease",
 				.type = eOCT_TYPE_BOOL8,
 				.optional = false,
-				.ticketCache = &iOCT_systemEx_inst.keyReleaseCache,
+				.ticketDestination = &iOCT_systemEx_inst.keyReleaseCache,
 				.providerType = eOCT_FIELDPROVIDER_EVENT
 			};
 	//

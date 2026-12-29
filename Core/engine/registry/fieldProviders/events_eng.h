@@ -7,10 +7,8 @@
 
 struct eOCT_eventDescription { // for cross module communication, but what about for the user __NOTE__
     const char* name;
-
     eOCT_fieldDescription providedField;
-
-    size_t stride;
+    // size_t stride;
     // eOCT_pool providedFields;
     eOCT_eventKey* keyCacheLocation;
     bool global;

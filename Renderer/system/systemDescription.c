@@ -56,7 +56,7 @@ void system_register_RENDERER() {
     eOCT_fieldRequest transform2D = {
         .name = "globalTransform2D",
         .type = eOCT_TYPE_MAT3,
-        .ticketCache = &iOCT_renderer_inst.globalMatrix2DTicket,
+        .ticketDestination = &iOCT_renderer_inst.globalMatrix2DTicket,
         .optional = false,
         .providerType = eOCT_FIELDPROVIDER_COMPONENT
     };
@@ -75,124 +75,66 @@ void system_register_RENDERER() {
 }
 
 void system_register_WINDOW() {
-    eOCT_fieldDescription mouseButtonPress = {
-        .name = "octMouseButtonPress",
-        .type = eOCT_TYPE_BUTTON,
-        .offset = 0,
-        .providerType = eOCT_FIELDPROVIDER_EVENT
-    };
-    eOCT_fieldDescription mouseButtonRelease = {
-        .name = "glfwMouseButtonRelease",
-        .type = eOCT_TYPE_BOOL8,
-        .offset = offsetof(iOCT_mouseButtonEvent, released),
-        .providerType = eOCT_FIELDPROVIDER_EVENT
-    };
-    eOCT_fieldDescription mouseButtonFields[3] = { mouseButton, mouseButtonPress, mouseButtonRelease };
-    eOCT_eventDescription mouseButtonEvents = {
-        .name = "mouseButtonEvents",
-        .providedFields = eOCT_generateFieldDescriptionPool(3, mouseButton, mouseButtonPress, mouseButtonRelease, eOCT_END_FIELDS),
-        .stride = sizeof(iOCT_mouseButtonEvent),
-        .global = true,
-        .keyCacheLocation = &iOCT_windowSystem_inst.mouseButtonEventKey
-    };
-
-    // eOCT_fieldDescription mouseXPos = {
-    //     .name = "glfwMouseXPos",
-    //     .providerType = eOCT_DATAPATTERN_EVENT,
-    //     .offset = offsetof(iOCT_mouseMoveEvent, xPos),
-    //     .type = eOCT_DATATYPE_FLOAT32,
-    // };
-    // eOCT_fieldDescription mouseYPos = {
-    //     .name = "glfwMouseYPos",
-    //     .providerType = eOCT_DATAPATTERN_EVENT,
-    //     .offset = offsetof(iOCT_mouseMoveEvent, yPos),
-    //     .type = eOCT_DATATYPE_FLOAT32,
-    // };
-    // eOCT_eventDescription mouseMoveEvents = {
-    //     .name = "mouseMoveEvents",
-    //     .providedFields = eOCT_generateFieldDescriptionPool(2, mouseXPos, mouseYPos),
-    //     .stride = sizeof(iOCT_mouseMoveEvent),
-    //     .global = true,
-    //     .keyCacheLocation = &iOCT_windowSystem_inst.mouseMoveEventKey
-    // };
-
-    eOCT_fieldDescription mouseScrollDelta = {
-        .name = "glfwMouseScrollDelta",
-        .providerType = eOCT_FIELDPROVIDER_EVENT,
-        .offset = offsetof(iOCT_mouseScrollEvent, yDelta),
-        .type = eOCT_TYPE_FLOAT32
-    };
-    eOCT_eventDescription mouseScrollEvents = {
-        .name = "mouseScrollEvents",
-        .providedFields = eOCT_generateFieldDescriptionPool(1, mouseScrollDelta, eOCT_END_FIELDS),
-        .stride = sizeof(iOCT_mouseScrollEvent),
-        .global = true,
-        .keyCacheLocation = &iOCT_windowSystem_inst.mouseScrollEventKey
-    };
-
-    // eOCT_fieldDescription screenToWorld = {
-    //     .name = "screenToWorldMatrix",
-    //     .providerType = eOCT_DATAPATTERN_SINGLE,
-    //     .offset = 0,
-    //     .type = eOCT_DATATYPE_MAT3
-    // };
-    // eOCT_singleDescription screenToWorldMatrix = {
-    //     .name = "focusedCamera",
-    //     .providedField = screenToWorld,
-    //     .global = true,
-    //     .keyCacheLocation = &iOCT_windowSystem_inst.focusedCameraMatrixKey
-    // };
-    eOCT_fieldDescription cursorPos = {
-        .name = "contextCursorPos",
-        .providerType = eOCT_FIELDPROVIDER_SINGLE,
-        .offset = 0,
-        .type = eOCT_TYPE_VEC2
-    };
-    eOCT_singleDescription cursorPosSingle = {
+    eOCT_singleDescription cursorPos = {
         .name = "contextCursorPosSingle",
         .global = false,
         .keyCacheLocation = &iOCT_windowSystem_inst.cursorPosKey,
-        .providedField = cursorPos
+        .providedField = {
+            .name = "contextCursorPos",
+            .providerType = eOCT_FIELDPROVIDER_SINGLE,
+            .offset = 0,
+            .type = eOCT_TYPE_VEC2
+        }
     };
+    eOCT_eventDescription octButtonPress = {
+        .name = "octButtonPress",
+        .global = true,
+        .keyCacheLocation = &iOCT_windowSystem_inst.octButtonPressEventKey,
+        .providedField  = {
+            .name = "octButtonPress",
+            .type = eOCT_TYPE_BUTTON,
+            .offset = 0,
+            .providerType = eOCT_FIELDPROVIDER_SINGLE
+        }
+    };
+    eOCT_eventDescription octButtonRelease = {
+        .name = "octButtonRelease",
+        .global = true,
+        .keyCacheLocation = &iOCT_windowSystem_inst.octButtonReleaseEventKey,
+        .providedField  = {
+            .name = "octButtonRelease",
+            .type = eOCT_TYPE_BUTTON,
+            .offset = 0,
+            .providerType = eOCT_FIELDPROVIDER_SINGLE
+        }
+    };
+    eOCT_eventDescription mouseScrollDelta = {
+        .name = "octMouseScrollEvent",
+        .global = true,
+        .keyCacheLocation = &iOCT_windowSystem_inst.mouseScrollEventKey,
+        .providedField = {
+            .name = "octMouseScrollDelta",
+            .providerType = eOCT_FIELDPROVIDER_EVENT,
+            .offset = 0,
+            .type = eOCT_TYPE_FLOAT32
+        }
+    };
+
     eOCT_fieldRequest transform2D = {
         .name = "globalTransform2D",
         .optional = false,
-        .ticketCache = &iOCT_windowSystem_inst.transform2DTicket,
+        .ticketDestination = &iOCT_windowSystem_inst.transform2DTicket,
         .type = eOCT_TYPE_MAT3,
         .providerType = eOCT_FIELDPROVIDER_COMPONENT
-    };
-
-
-    eOCT_fieldRequest TEMP_OCT_JUPDATEFIELDREQ = {
-        .name = "TEMP_OCT_JUPDATEFIELD",
-        .optional = false,
-        .providerType = eOCT_FIELDPROVIDER_SINGLE,
-        .ticketCache = &iOCT_windowSystem_inst.TEMP_OCT_JUPDATEFIELDTICKET,
-        .type = eOCT_TYPE_INT64
-    };
-
-    eOCT_fieldRequest octKeyPress = {
-        .name = "octKeyPress",
-        .providerType = eOCT_FIELDPROVIDER_SINGLE,
-        .optional = false,
-        .type = eOCT_TYPE_BUTTON,
-        .ticketCache = &iOCT_windowSystem_inst.octKeyPressTicket
-    };
-    eOCT_fieldRequest octKeyRelease = {
-        .name = "octKeyRelease",
-        .providerType = eOCT_FIELDPROVIDER_SINGLE,
-        .optional = false,
-        .type = eOCT_TYPE_BUTTON,
-        .ticketCache = &iOCT_windowSystem_inst.octKeyReleaseTicket
     };
 
     eOCT_systemDescription windowSystem = {
         .name = "Window",
         .providedDataPools = eOCT_POOL_EMPTY,
         .providedComponents = eOCT_POOL_EMPTY,
-        .providedEvents = eOCT_generateEventDescriptionPool(3, keyEvents, mouseButtonEvents, mouseScrollEvents, eOCT_END_EVENTS),
-        .providedSingles = eOCT_generateSingleDescriptionPool(1, cursorPosSingle, eOCT_END_SINGLES),
-        .requestedFields = eOCT_generateFieldRequestPool(4, transform2D, TEMP_OCT_JUPDATEFIELDREQ, octKeyPress, octKeyRelease, eOCT_END_REQUESTS),
+        .providedEvents = eOCT_generateEventDescriptionPool(3, octButtonPress, octButtonRelease, mouseScrollDelta, eOCT_END_EVENTS),
+        .providedSingles = eOCT_generateSingleDescriptionPool(1, cursorPos, eOCT_END_SINGLES),
+        .requestedFields = eOCT_generateFieldRequestPool(1, transform2D, eOCT_END_REQUESTS),
         .systemInitFx = system_init_WINDOW
     };
 

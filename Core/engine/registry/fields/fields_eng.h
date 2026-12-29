@@ -8,14 +8,21 @@
 #define eOCT_END_FIELDS ((eOCT_fieldDescription){.name = "FIELD_DESCRIPTION_END"})
 #define eOCT_END_REQUESTS ((eOCT_fieldRequest){.name = "FIELD_REQUEST_END"})
 
-typedef void (*eOCT_fieldTrigger)(void* ptrToUpdated);
+typedef enum eOCT_fieldAccess {
+    eOCT_FIELD_ACCESS_READ,
+    eOCT_FIELD_ACCESS_WRITE,    // includes read
+    eOCT_FIELD_ACCESS_SUBSCRIBE // includes read
+} eOCT_fieldAccess;
+
+typedef void (*eOCT_providerCallback)(void* ptrToUpdated);
+typedef void (*eOCT_subscriberCallback)(void* ptrToUpdated);
 
 struct eOCT_fieldDescription {
     const char* name;
     eOCT_dataTypes type;	// standard field types defined in fields.h
     size_t offset;			// offset from the start of the component struct
     eOCT_fieldProvider providerType;
-    eOCT_fieldTrigger providerUpdateCallback_opt;
+    eOCT_providerCallback providerUpdateCallback_opt;
 
     OCT_index providerIndex_reg;
     bool global_reg;
@@ -25,11 +32,12 @@ struct eOCT_fieldDescription {
 struct eOCT_fieldRequest {
     const char* name;
     eOCT_dataTypes type;
-    eOCT_fieldTicket* ticketCache;
     eOCT_fieldProvider providerType;
+    eOCT_fieldAccess access;
     bool optional;
+    eOCT_fieldTicket* ticketDestination;
 
-    bool updateCallback_opt;
+    eOCT_subscriberCallback subscriptionCallback_opt;
 
     OCT_index providerIndex_reg;
     size_t fieldOffset_reg;
@@ -47,7 +55,7 @@ struct eOCT_fieldTicket {
     bool global;
     eOCT_pool* globalPool;
 
-    eOCT_fieldTrigger providerUpdateCallback;
+    eOCT_providerCallback providerUpdateCallback;
 };
 
 ///
@@ -69,5 +77,10 @@ void* eOCT_field_read(eOCT_fieldTicket fieldTicket, OCT_index entryIndex, OCT_gl
 // void* TEMP_OCT_FIELDS_RESERVE_WRITE_ADDRESS();
 void* TEMP_OCT_field_startWrite(eOCT_fieldTicket ticket);
 void TEMP_OCT_field_endWrite(eOCT_fieldTicket ticket, void* dataLoc);
+
+eOCT_fieldRequest eOCT_field_requestRead(const char* name, eOCT_dataTypes type, eOCT_fieldProvider providerType, bool global, bool optional, eOCT_fieldTicket* ticketDestination);
+eOCT_fieldRequest eOCT_field_requestWrite(const char* name, eOCT_dataTypes type, eOCT_fieldProvider providerType, bool global, bool optional, eOCT_fieldTicket* ticketDestination);
+eOCT_fieldRequest eOCT_field_requestSubscribe(const char* name, eOCT_dataTypes type, eOCT_fieldProvider providerType, bool global, bool optional, eOCT_fieldTicket* ticketDestination, eOCT_providerCallback callback);
+
 
 

@@ -53,28 +53,28 @@ void system_register_PHYSICS() {
     eOCT_fieldRequest transform2D = {
         .name = "globalTransform2D",
         .optional = false,
-        .ticketCache = &iOCT_physicsSystem_inst.globalMatrix2DTicket,
+        .ticketDestination = &iOCT_physicsSystem_inst.globalMatrix2DTicket,
         .type = eOCT_TYPE_MAT3,
         .providerType = eOCT_FIELDPROVIDER_COMPONENT
     };
     eOCT_fieldRequest position2D = {
         .name = "position",
         .optional = false,
-        .ticketCache = &iOCT_physicsSystem_inst.position2DTicket,
+        .ticketDestination = &iOCT_physicsSystem_inst.position2DTicket,
         .type = eOCT_TYPE_VEC2,
         .providerType = eOCT_FIELDPROVIDER_COMPONENT
     };
     eOCT_fieldRequest rotation2D = {
         .name = "rotation",
         .optional = false,
-        .ticketCache = &iOCT_physicsSystem_inst.rotationTicket,
+        .ticketDestination = &iOCT_physicsSystem_inst.rotationTicket,
         .type = eOCT_TYPE_FLOAT32,
         .providerType = eOCT_FIELDPROVIDER_COMPONENT
     };
     eOCT_fieldRequest transformParent = {
         .name = "transformParent",
         .optional = false,
-        .ticketCache = &iOCT_physicsSystem_inst.transformParentTicket,
+        .ticketDestination = &iOCT_physicsSystem_inst.transformParentTicket,
         .type = eOCT_TYPE_LOCAL,
         .providerType = eOCT_FIELDPROVIDER_COMPONENT
     };

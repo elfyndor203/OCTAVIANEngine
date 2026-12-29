@@ -55,7 +55,7 @@ OCT_ID eOCT_registry_registerSystem(eOCT_systemDescription systemDescription) {
 			printf("%02"PRIu64".%02zu.--| %2cEvent %zu: %-15s\n", systemID, event->eventTypeIndex_reg, ' ', event->eventTypeIndex_reg, event->name);
 
 			iOCT_registry_registerEvent(event);
-			iOCT_registry_registerFields(event->providedFields, systemID, event->eventTypeIndex_reg, event->global);
+			iOCT_registry_registerField(&event->providedField,0, systemID, event->eventTypeIndex_reg, event->global);
 		}
 	}
 

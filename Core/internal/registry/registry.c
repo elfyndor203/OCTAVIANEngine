@@ -221,11 +221,11 @@ void init_OCT_registry_cleanup() {
 			providedFieldsPool = &dataPool->providedFields;
 			eOCT_pool_free(providedFieldsPool);
 		}
-		for (OCT_index eventsCtr = 0; eventsCtr < eventsPool->count; eventsCtr++) {
-			eOCT_eventDescription* event = eOCT_pool_access(eventsPool, eventsCtr, 0);
-			providedFieldsPool = &event->providedFields;
-			eOCT_pool_free(providedFieldsPool);
-		}
+		// for (OCT_index eventsCtr = 0; eventsCtr < eventsPool->count; eventsCtr++) {
+		// 	eOCT_eventDescription* event = eOCT_pool_access(eventsPool, eventsCtr, 0);
+		// 	providedFieldsPool = &event->providedFields;
+		// 	eOCT_pool_free(providedFieldsPool);
+		// }
 		// singles and fieldRequests don't contain pools
 
 		eOCT_pool_free(componentsPool);
@@ -258,6 +258,7 @@ void iOCT_registry_registerComponent(eOCT_componentDescription* componentDesc) {
 		OCT_ERROR_LOG(OCT_ERR_NOT_PROVIDED, "Ticket cache location not provided, component cannot be accessed without a ticket.");
 	}
 }
+
 void iOCT_registry_registerDataPool(eOCT_dataPoolDescription* dataPoolDesc) {
 	OCT_index dataPoolIndex;
 	eOCT_dataPoolDescription* registryEntry;
@@ -438,7 +439,7 @@ static void iOCT_registry_distributeFields() {
 			eOCT_fieldRequest* request = &requestArray[requestCtr];
 			eOCT_fieldDescription match;
 
-			eOCT_fieldTicket* ticket = request->ticketCache;
+			eOCT_fieldTicket* ticket = request->ticketDestination;
 			if (iOCT_registry_findField(request->name, &match) && request->providerType == match.providerType) {	// if there is a match
 				ticket->name = match.name;
 				ticket->type = match.type;

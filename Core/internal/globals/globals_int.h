@@ -10,7 +10,7 @@ struct iOCT_globals {
     uint64_t timeCountMs;
 
     eOCT_pool globalSingles;
-    iOCT_eventManager globalEvents;
+    eOCT_pool globalEvents;
     eOCT_pool globalDataPools;
 };
 

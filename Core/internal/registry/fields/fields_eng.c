@@ -136,3 +136,60 @@ void TEMP_OCT_field_endWrite(eOCT_fieldTicket ticket, void* dataLoc) {
 
 	iOCT_registry_inst.TEMP_OCT_WRITER = (void*)0;	// clear the writer after calling onWrite to protect against chain writes (for now)
 }
+
+eOCT_fieldRequest eOCT_field_requestRead(const char* name, eOCT_dataTypes type, eOCT_fieldProvider providerType, bool global, bool optional, eOCT_fieldTicket* ticketDestination) {
+	if ((providerType == eOCT_FIELDPROVIDER_COMPONENT && global) ||
+		(providerType == eOCT_FIELDPROVIDER_EVENT) ||
+		(providerType == eOCT_FIELDPROVIDER_DATAPOOL)) {
+		OCT_ERROR_LOG(OCT_EXIT_INVALID_ARGUMENT, "Invalid combination of READ request provider, access level, and scope");
+	}
+
+	eOCT_fieldRequest request = {
+		.name = name,
+		.providerType = providerType,
+		.optional = optional,
+		.type = type,
+		.access = eOCT_FIELD_ACCESS_READ,
+		.ticketDestination = ticketDestination,
+		.subscriptionCallback_opt = (void*)0
+	};
+	return request;
+}
+
+eOCT_fieldRequest eOCT_field_requestWrite(const char* name, eOCT_dataTypes type, eOCT_fieldProvider providerType, bool global, bool optional, eOCT_fieldTicket* ticketDestination) {
+	if ((providerType == eOCT_FIELDPROVIDER_COMPONENT && global) ||
+		(providerType == eOCT_FIELDPROVIDER_EVENT) ||
+		(providerType == eOCT_FIELDPROVIDER_DATAPOOL)) {
+		OCT_ERROR_LOG(OCT_EXIT_INVALID_ARGUMENT, "Invalid combination of WRITE request provider, access level, and scope");
+	}
+
+	eOCT_fieldRequest request = {
+		.name = name,
+		.providerType = providerType,
+		.optional = optional,
+		.type = type,
+		.access = eOCT_FIELD_ACCESS_WRITE,
+		.ticketDestination = ticketDestination,
+		.subscriptionCallback_opt = (void*)0
+	};
+	return request;
+}
+
+eOCT_fieldRequest eOCT_field_requestSubscribe(const char* name, eOCT_dataTypes type, eOCT_fieldProvider providerType, bool global, bool optional, eOCT_fieldTicket* ticketDestination, eOCT_providerCallback callback) {
+	if ((providerType == eOCT_FIELDPROVIDER_COMPONENT && global) ||
+		(providerType == eOCT_FIELDPROVIDER_DATAPOOL) ){
+		OCT_ERROR_LOG(OCT_EXIT_INVALID_ARGUMENT, "Invalid combination of SUBSCRIBE request provider, access level, and scope");
+	}
+	assert(callback && "Callback not provided");
+
+	eOCT_fieldRequest request = {
+		.name = name,
+		.providerType = providerType,
+		.optional = optional,
+		.type = type,
+		.access = eOCT_FIELD_ACCESS_SUBSCRIBE,
+		.ticketDestination = ticketDestination,
+		.subscriptionCallback_opt = callback
+	};
+	return request;
+}

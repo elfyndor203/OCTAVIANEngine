@@ -24,10 +24,8 @@ struct iOCT_inputSystem {
 
     eOCT_pool buttonStates;
 
-
-    eOCT_singleKey TEMP_OCT_JUPDATESINGLEKEY;
-    eOCT_singleKey keyPressSingleKey;
-    eOCT_singleKey keyReleaseSingleKey;
+    eOCT_fieldTicket buttonPressTicket;
+    eOCT_fieldTicket buttonReleaseTicket;
 };
 
 extern iOCT_inputSystem iOCT_inputSystem_inst;
