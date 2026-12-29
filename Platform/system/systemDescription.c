@@ -8,7 +8,7 @@ void system_register_PLATFORM() {
     eOCT_fieldDescription time = {
         .name = "runningTime",
         .type = eOCT_TYPE_DOUBLE64,
-        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .providerType = eOCT_FIELDPROVIDER_SINGLE,
         .offset = 0
     };
     eOCT_singleDescription timeSingle = {
@@ -20,7 +20,7 @@ void system_register_PLATFORM() {
     eOCT_fieldDescription deltaTime = {
         .name = "deltaFrameTime",
         .type = eOCT_TYPE_DOUBLE64,
-        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .providerType = eOCT_FIELDPROVIDER_SINGLE,
         .offset = 0
     };
     eOCT_singleDescription deltaTimeSingle = {

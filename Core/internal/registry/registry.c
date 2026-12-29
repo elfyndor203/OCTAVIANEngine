@@ -46,7 +46,7 @@ void init_OCT_registry_init() {
 	iOCT_registry_inst.success = true;
 
 
-	iOCT_registry_inst.TEMP_OCT_WRITER = TEMP_OCT_FIELDS_RESERVE_WRITE_ADDRESS();
+	// iOCT_registry_inst.TEMP_OCT_WRITERLOC = TEMP_OCT_FIELDS_RESERVE_WRITE_ADDRESS();
 	printf("| Registry initialized\n");
 }
 void init_OCT_registry_distributeTickets() {
@@ -161,16 +161,16 @@ void init_OCT_registry_summary() {
 			request = requestArray[requestCtr];
 			if (request.fulfilled_reg) {
 				switch (request.providerType) {
-				case eOCT_DATAPATTERN_COMPONENT:
+				case eOCT_FIELDPROVIDER_COMPONENT:
 					printf("C ");
 					break;
-				case eOCT_DATAPATTERN_DATAPOOL:
+				case eOCT_FIELDPROVIDER_DATAPOOL:
 					printf("D ");
 					break;
-				case eOCT_DATAPATTERN_EVENT:
+				case eOCT_FIELDPROVIDER_EVENT:
 					printf("E ");
 					break;
-				case eOCT_DATAPATTERN_SINGLE:
+				case eOCT_FIELDPROVIDER_SINGLE:
 					printf("S ");
 					break;
 				default:
@@ -488,7 +488,7 @@ static void iOCT_registry_checkGroups() {
 		if (request->groupStatus_reg != GROUP_UNSET) {
 			continue;
 		}
-		eOCT_dataPattern sourceType = request->providerType;
+		eOCT_fieldProvider sourceType = request->providerType;
 		OCT_index sourceIndex = request->providerIndex_reg;
 
 		// actually check every group member
@@ -526,15 +526,15 @@ static eOCT_pool* iOCT_registry_findGlobalPool(eOCT_fieldDescription field) {
 
 	eOCT_pool* pool;
 	switch (field.providerType) {
-	case eOCT_DATAPATTERN_COMPONENT:
+	case eOCT_FIELDPROVIDER_COMPONENT:
 		return NULL;
-	case eOCT_DATAPATTERN_DATAPOOL:
+	case eOCT_FIELDPROVIDER_DATAPOOL:
 		pool = &((eOCT_mappedPool*)iOCT_globals_inst.globalDataPools.array)[field.providerIndex_reg].pool;
 		return NULL;
-	case eOCT_DATAPATTERN_EVENT:
+	case eOCT_FIELDPROVIDER_EVENT:
 		pool = &((eOCT_pool*)iOCT_globals_inst.globalEvents.eventPools.array)[field.providerIndex_reg];
 		break;
-	case eOCT_DATAPATTERN_SINGLE:
+	case eOCT_FIELDPROVIDER_SINGLE:
 		pool = &iOCT_globals_inst.globalSingles;
 		break;
 	default:

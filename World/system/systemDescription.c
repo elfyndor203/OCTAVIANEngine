@@ -10,36 +10,36 @@ void system_register_WORLD() {
 		.name = "position",
 		.type = eOCT_TYPE_VEC2,
 		.offset = offsetof(iOCT_transform2D, position),
-		.providerType = eOCT_DATAPATTERN_COMPONENT
+		.providerType = eOCT_FIELDPROVIDER_COMPONENT
 	};
 	eOCT_fieldDescription rotation = {
 		.name = "rotation",
 		.type = eOCT_TYPE_FLOAT32,
 		.offset = offsetof(iOCT_transform2D, rotation),
-		.providerType = eOCT_DATAPATTERN_COMPONENT
+		.providerType = eOCT_FIELDPROVIDER_COMPONENT
 	};
 	eOCT_fieldDescription scaleX = {
 		.name = "scale.x",
 		.type = eOCT_TYPE_FLOAT32,
 		.offset = offsetof(iOCT_transform2D, scale) + offsetof(OCT_vec2, x),
-		.providerType = eOCT_DATAPATTERN_COMPONENT
+		.providerType = eOCT_FIELDPROVIDER_COMPONENT
 	};
 	eOCT_fieldDescription scaleY = {
 		.name = "scale.y",
 		.type = eOCT_TYPE_FLOAT32,
 		.offset = offsetof(iOCT_transform2D, scale) + offsetof(OCT_vec2, y),
-		.providerType = eOCT_DATAPATTERN_COMPONENT
+		.providerType = eOCT_FIELDPROVIDER_COMPONENT
 	};
 	eOCT_fieldDescription matrix2D = {
 		.name = "globalTransform2D",
 		.type = eOCT_TYPE_MAT3,
 		.offset = offsetof(iOCT_transform2D, globalMatrix),
-		.providerType = eOCT_DATAPATTERN_COMPONENT
+		.providerType = eOCT_FIELDPROVIDER_COMPONENT
 	};
 	eOCT_fieldDescription transformParent = {
 		.name = "transformParent",
-		.type = eOCT_TYPE_HANDLE_LOCAL,
-		.providerType = eOCT_DATAPATTERN_COMPONENT,
+		.type = eOCT_TYPE_LOCAL,
+		.providerType = eOCT_FIELDPROVIDER_COMPONENT,
 		.offset = offsetof(iOCT_transform2D, parentEntityHandle)
 	};
 

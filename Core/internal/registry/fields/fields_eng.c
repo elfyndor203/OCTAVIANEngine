@@ -93,23 +93,23 @@ eOCT_pool* eOCT_field_getSourcePool(OCT_global contextHandle, eOCT_fieldTicket f
 		return fieldTicket.globalPool;
 	}
 
-	if (fieldTicket.providerType == eOCT_DATAPATTERN_COMPONENT) {
+	if (fieldTicket.providerType == eOCT_FIELDPROVIDER_COMPONENT) {
 		iOCT_entityContext* context = iOCT_entityContext_get(contextHandle.objectID);
 		eOCT_pool* componentPool = &((eOCT_pool*)context->components.array)[fieldTicket.providerTypeIndex];
 		return componentPool;
 	}
 
-	if (fieldTicket.providerType == eOCT_DATAPATTERN_DATAPOOL) {
+	if (fieldTicket.providerType == eOCT_FIELDPROVIDER_DATAPOOL) {
 		OCT_ERROR_LOG(OCT_EXIT_NOT_YET_IMPLEMENTED, "Data pools are being updated\n");
 		return NULL;
 	}
 
-	if (fieldTicket.providerType == eOCT_DATAPATTERN_EVENT) {
+	if (fieldTicket.providerType == eOCT_FIELDPROVIDER_EVENT) {
 		OCT_ERROR_LOG(OCT_EXIT_NOT_YET_IMPLEMENTED, "Context events not yet implemented");
 		return NULL;
 	}
 
-	if (fieldTicket.providerType == eOCT_DATAPATTERN_SINGLE) {
+	if (fieldTicket.providerType == eOCT_FIELDPROVIDER_SINGLE) {
 		OCT_ERROR_LOG(OCT_EXIT_NOT_YET_IMPLEMENTED, "Context singles are not yet implemented\n");
 		return NULL;
 	}
@@ -127,7 +127,7 @@ void* eOCT_field_read(eOCT_fieldTicket fieldTicket, OCT_index entryIndex, OCT_gl
 		sourcePool = eOCT_field_getSourcePool(contextHandle, fieldTicket);
 	}
 
-	if (fieldTicket.providerType == eOCT_DATAPATTERN_SINGLE) {
+	if (fieldTicket.providerType == eOCT_FIELDPROVIDER_SINGLE) {
 		actualIndex = fieldTicket.providerTypeIndex;
 	}
 	else if (entryIndex == OCT_INDEX_NULL) {
@@ -141,23 +141,26 @@ void* eOCT_field_read(eOCT_fieldTicket fieldTicket, OCT_index entryIndex, OCT_gl
 	return fieldLoc;
 }
 
-void* TEMP_OCT_FIELDS_RESERVE_WRITE_ADDRESS() {
-	void* writer = calloc(1, sizeof(void*));
-	return writer;
-}
+// void* TEMP_OCT_FIELDS_RESERVE_WRITE_ADDRESS() {
+// 	void* writerLoc = malloc(sizeof(void*));	// writerLoc is the address of a void*
+// 	memset(writerLoc, 0, sizeof(void*));	// wipe writerLoc
+// 	return writerLoc;
+// }
 
 void* TEMP_OCT_field_startWrite(eOCT_fieldTicket ticket) {
-	assert(ticket.global && ticket.providerType == eOCT_DATAPATTERN_SINGLE);
+	assert(ticket.global && ticket.providerType == eOCT_FIELDPROVIDER_SINGLE);
+	assert(iOCT_registry_inst.TEMP_OCT_WRITER == (void*)0);
+
 	iOCT_registry_inst.TEMP_OCT_WRITER = eOCT_field_read(ticket, 0, OCT_GLOBAL_NULL);
 	return iOCT_registry_inst.TEMP_OCT_WRITER;
 }
 
-void TEMP_OCT_field_endWrite(eOCT_fieldTicket ticket, void* writer) {
-	assert(writer == iOCT_registry_inst.TEMP_OCT_WRITER);
+void TEMP_OCT_field_endWrite(eOCT_fieldTicket ticket, void* dataLoc) {
+	assert(dataLoc == iOCT_registry_inst.TEMP_OCT_WRITER);
 
 	if (ticket.onWrite) {
-		ticket.onWrite(writer);
+		ticket.onWrite(dataLoc);
 	}
 
-	memset(iOCT_registry_inst.TEMP_OCT_WRITER, 0, sizeof(void*));
+	iOCT_registry_inst.TEMP_OCT_WRITER = (void*)0;	// clear the writer after calling onWrite to protect against chain writes (for now)
 }

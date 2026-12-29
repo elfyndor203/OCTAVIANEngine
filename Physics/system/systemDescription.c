@@ -11,7 +11,7 @@ void system_register_PHYSICS() {
     eOCT_fieldDescription box2DWorld = {
         .name = "box2DWorld",
         .offset = 0,
-        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .providerType = eOCT_FIELDPROVIDER_SINGLE,
         .type = eOCT_TYPE_CUSTOM
     };
     eOCT_singleDescription box2DWorldSingle = {
@@ -55,28 +55,28 @@ void system_register_PHYSICS() {
         .optional = false,
         .ticketCache = &iOCT_physicsSystem_inst.globalMatrix2DTicket,
         .type = eOCT_TYPE_MAT3,
-        .providerType = eOCT_DATAPATTERN_COMPONENT
+        .providerType = eOCT_FIELDPROVIDER_COMPONENT
     };
     eOCT_fieldRequest position2D = {
         .name = "position",
         .optional = false,
         .ticketCache = &iOCT_physicsSystem_inst.position2DTicket,
         .type = eOCT_TYPE_VEC2,
-        .providerType = eOCT_DATAPATTERN_COMPONENT
+        .providerType = eOCT_FIELDPROVIDER_COMPONENT
     };
     eOCT_fieldRequest rotation2D = {
         .name = "rotation",
         .optional = false,
         .ticketCache = &iOCT_physicsSystem_inst.rotationTicket,
         .type = eOCT_TYPE_FLOAT32,
-        .providerType = eOCT_DATAPATTERN_COMPONENT
+        .providerType = eOCT_FIELDPROVIDER_COMPONENT
     };
     eOCT_fieldRequest transformParent = {
         .name = "transformParent",
         .optional = false,
         .ticketCache = &iOCT_physicsSystem_inst.transformParentTicket,
-        .type = eOCT_TYPE_HANDLE_LOCAL,
-        .providerType = eOCT_DATAPATTERN_COMPONENT
+        .type = eOCT_TYPE_LOCAL,
+        .providerType = eOCT_FIELDPROVIDER_COMPONENT
     };
 
     eOCT_systemDescription physicsSystem = {

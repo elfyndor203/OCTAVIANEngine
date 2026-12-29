@@ -14,7 +14,7 @@ struct eOCT_fieldDescription {
     const char* name;
     eOCT_dataTypes type;	// standard field types defined in fields.h
     size_t offset;			// offset from the start of the component struct
-    eOCT_dataPattern providerType;
+    eOCT_fieldProvider providerType;
     eOCT_fieldTrigger onWrite_opt;
 
     OCT_index providerIndex_reg;
@@ -25,7 +25,7 @@ struct eOCT_fieldRequest {
     const char* name;
     eOCT_dataTypes type;
     eOCT_fieldTicket* ticketCache;
-    eOCT_dataPattern providerType;
+    eOCT_fieldProvider providerType;
     bool optional;
     const char* groupName_opt;
 
@@ -40,7 +40,7 @@ struct eOCT_fieldTicket {
     const char* name;		// for debugging
     eOCT_dataTypes type;
     size_t offsetFromStruct;
-    eOCT_dataPattern providerType;
+    eOCT_fieldProvider providerType;
     OCT_index providerTypeIndex;
 
     bool global;
@@ -51,7 +51,7 @@ struct eOCT_fieldTicket {
 
 struct eOCT_requestGroup {
     eOCT_pool fieldRequests;
-    eOCT_dataPattern providerType;
+    eOCT_fieldProvider providerType;
     OCT_index providerIndex_reg;
 };
 
@@ -61,8 +61,8 @@ eOCT_pool eOCT_generateFieldRequestPool(OCT_index total, eOCT_fieldRequest reque
 eOCT_pool* eOCT_field_getSourcePool(OCT_global contextHandle, eOCT_fieldTicket fieldTicket);
 void* eOCT_field_read(eOCT_fieldTicket fieldTicket, OCT_index entryIndex, OCT_global contextHandle);
 
-void* TEMP_OCT_FIELDS_RESERVE_WRITE_ADDRESS();
+// void* TEMP_OCT_FIELDS_RESERVE_WRITE_ADDRESS();
 void* TEMP_OCT_field_startWrite(eOCT_fieldTicket ticket);
-void TEMP_OCT_field_endWrite(eOCT_fieldTicket ticket, void* writer);
+void TEMP_OCT_field_endWrite(eOCT_fieldTicket ticket, void* dataLoc);
 
 

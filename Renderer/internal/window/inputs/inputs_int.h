@@ -9,7 +9,7 @@
 #define iOCT_GLFW_MOUSE_BUTTONS_OFFSET (GLFW_KEY_LAST + 1)
 
 void iOCT_buttonList_init();
-OCT_BUTTON iOCT_getOCTButtonFromGLFW(int glfwKeyCode, bool mouse);
+OCT_BUTTON iOCT_getOCTButtonFromGLFW(int glfwKeyCode, bool isMouseButton);
 OCT_vec2 iOCT_cursor_calcPosContext(OCT_global context);
 
 // void iOCT_keyMap_init();

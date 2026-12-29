@@ -24,28 +24,28 @@ void system_register_systemEx() {
 				.type = eOCT_TYPE_INT64,
 				.optional = false,
 				.ticketCache = &iOCT_systemEx_inst.keyCache,
-				.providerType = eOCT_DATAPATTERN_EVENT
+				.providerType = eOCT_FIELDPROVIDER_EVENT
 			};
 			eOCT_fieldRequest keyPress = {
 				.name = "glfwKeyPress",
 				.type = eOCT_TYPE_BOOL8,
 				.optional = false,
 				.ticketCache = &iOCT_systemEx_inst.keyPressCache,
-				.providerType = eOCT_DATAPATTERN_EVENT
+				.providerType = eOCT_FIELDPROVIDER_EVENT
 			};
 			eOCT_fieldRequest keyRelease = {
 				.name = "glfwKeyRelease",
 				.type = eOCT_TYPE_BOOL8,
 				.optional = false,
 				.ticketCache = &iOCT_systemEx_inst.keyReleaseCache,
-				.providerType = eOCT_DATAPATTERN_EVENT
+				.providerType = eOCT_FIELDPROVIDER_EVENT
 			};
 	//
 
 	eOCT_fieldDescription testSingleField = {
 		.name = "testSingleField",
 		.type = eOCT_TYPE_INT64,
-		.providerType = eOCT_DATAPATTERN_SINGLE,
+		.providerType = eOCT_FIELDPROVIDER_SINGLE,
 		.offset = 0
 	};
 	eOCT_singleDescription testSingle = {

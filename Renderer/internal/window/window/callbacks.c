@@ -29,14 +29,19 @@ void iOCT_window_keyCallback(GLFWwindow* window, int key, int scancode, int acti
 
     eOCT_event_broadcastGlobal(iOCT_windowSystem_inst.keyEventKey, &keyEvent);
 
-    if (key == GLFW_KEY_J && action == GLFW_PRESS) {
-        void* writer = TEMP_OCT_field_startWrite(iOCT_windowSystem_inst.TEMP_OCT_JUPDATEFIELDTICKET);
-        int* data = (int*)writer;
-        *data = 3;
-        printf("J, %d\n", *data);
-
-        TEMP_OCT_field_endWrite(iOCT_windowSystem_inst.TEMP_OCT_JUPDATEFIELDTICKET, writer);
+    void* writer;
+    if (action == GLFW_PRESS) {
+        writer = TEMP_OCT_field_startWrite(iOCT_windowSystem_inst.octKeyPressTicket);
+    } else {    // other possibilities already ignored
+        writer = TEMP_OCT_field_startWrite(iOCT_windowSystem_inst.octKeyReleaseTicket);
     }
+    OCT_BUTTON* octKey = (OCT_BUTTON*)writer;
+    *octKey = iOCT_getOCTButtonFromGLFW(key, false);
+
+    char* keyName = OCT_BUTTONS_NAMES[*octKey];
+    printf("%s\n", keyName);
+
+    TEMP_OCT_field_endWrite(iOCT_windowSystem_inst.TEMP_OCT_JUPDATEFIELDTICKET, writer);
 }
 
 void iOCT_window_mouseButtonCallback(GLFWwindow* window, int button, int action, int modifiers) {

@@ -65,7 +65,7 @@ void eOCT_event_broadcastGlobal(eOCT_eventKey eventKey, void* event) {
 }
 
 void eOCT_event_subscribe(eOCT_fieldTicket eventField, OCT_local contextHandle, eOCT_eventCallbackFx callback) {
-    if (eventField.providerType != eOCT_DATAPATTERN_EVENT) {
+    if (eventField.providerType != eOCT_FIELDPROVIDER_EVENT) {
         OCT_ERROR_LOG(OCT_EXIT_SOURCE_MISMATCH, "Tried to set callback for field that does not come from an event");
         return;
     }

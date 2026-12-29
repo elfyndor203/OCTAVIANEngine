@@ -21,7 +21,7 @@ struct iOCT_registry {
 
 	bool success;
 
-	void* TEMP_OCT_WRITER;
+	void* TEMP_OCT_WRITER;	// writer holds the address being currently written to
 };
 
 extern iOCT_registry iOCT_registry_inst;
