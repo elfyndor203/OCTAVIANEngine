@@ -27,7 +27,6 @@ struct eOCT_fieldRequest {
     eOCT_fieldTicket* ticketCache;
     eOCT_fieldProvider providerType;
     bool optional;
-    const char* groupName_opt;
 
     OCT_index providerIndex_reg;
     size_t fieldOffset_reg;
@@ -49,11 +48,6 @@ struct eOCT_fieldTicket {
     eOCT_fieldTrigger onWrite;
 };
 
-struct eOCT_requestGroup {
-    eOCT_pool fieldRequests;
-    eOCT_fieldProvider providerType;
-    OCT_index providerIndex_reg;
-};
 
 ///
 /// @param total Total number of fields being declared

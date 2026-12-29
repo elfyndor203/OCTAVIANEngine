@@ -37,7 +37,6 @@ void system_register_INPUT() {
         .optional = false,
         .ticketCache = &iOCT_inputSystem_inst.mouseButtonTicket,
         .providerType = eOCT_FIELDPROVIDER_EVENT,
-        .groupName_opt = "mouseButtons"
     };
     eOCT_fieldRequest mouseButtonPress = {
         .name = "glfwMouseButtonPress",
@@ -45,7 +44,6 @@ void system_register_INPUT() {
         .optional = false,
         .ticketCache = &iOCT_inputSystem_inst.mouseButtonPressTicket,
         .providerType = eOCT_FIELDPROVIDER_EVENT,
-        .groupName_opt = "mouseButtons"
     };
     eOCT_fieldRequest mouseButtonRelease = {
         .name = "glfwMouseButtonRelease",
@@ -53,7 +51,6 @@ void system_register_INPUT() {
         .optional = false,
         .ticketCache = &iOCT_inputSystem_inst.mouseButtonReleaseTicket,
         .providerType = eOCT_FIELDPROVIDER_EVENT,
-        .groupName_opt = "mouseButtons"
     };
 
     eOCT_fieldDescription TEMP_OCT_JKEYUPDATEFIELD = {

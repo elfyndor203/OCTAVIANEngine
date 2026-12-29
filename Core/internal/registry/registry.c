@@ -51,7 +51,6 @@ void init_OCT_registry_init() {
 }
 void init_OCT_registry_distributeTickets() {
 	iOCT_registry_distributeFields();
-	iOCT_registry_checkGroups();
 	iOCT_registry_buildGlobalKeys();
 }
 void init_OCT_registry_initAllSystems() {
@@ -186,18 +185,6 @@ void init_OCT_registry_summary() {
 			}
 			printf(" | %s\n", request.name);
 		}
-	}
-
-	printf("\nRequest grouping status:\n");
-	for (OCT_index groupCtr = 0; groupCtr < iOCT_registry_inst.fieldGroups_free.count; groupCtr++) {
-		eOCT_fieldRequest* requestPtr = eOCT_pool_access(&iOCT_registry_inst.fieldGroups_free, groupCtr, 0);
-		if (requestPtr->groupStatus_reg == GROUP_SUCCESS) {
-			printf("Success | ");
-			printf("Group: %s | ", requestPtr->groupName_opt);
-		} else {
-			printf("Failed: ");
-		}
-		printf("Field: %s\n", requestPtr->name);
 	}
 
 	printf("\nStatus: ");
@@ -466,9 +453,7 @@ static void iOCT_registry_distributeFields() {
 				request->global_reg = match.global_reg;
 				request->fieldOffset_reg = match.offset;
 				request->providerIndex_reg = match.providerIndex_reg;
-				if (request->groupName_opt) {
-					eOCT_pool_addEntryNew(&iOCT_registry_inst.fieldGroups_free, request, NULL);
-				}
+
 			}
 			else {
 				//printf("Failed to find existing field '%s'\n", request->name);
@@ -480,45 +465,7 @@ static void iOCT_registry_distributeFields() {
 		}
 	}
 }
-static void iOCT_registry_checkGroups() {
-	eOCT_pool* grouped = &iOCT_registry_inst.fieldGroups_free;
 
-	for (OCT_index requestCtr = 0; requestCtr < grouped->count; requestCtr++) {
-		eOCT_fieldRequest* request = eOCT_pool_access(grouped, requestCtr, 0);
-		if (request->groupStatus_reg != GROUP_UNSET) {
-			continue;
-		}
-		eOCT_fieldProvider sourceType = request->providerType;
-		OCT_index sourceIndex = request->providerIndex_reg;
-
-		// actually check every group member
-		int groupStatus = GROUP_SUCCESS;
-		for (OCT_index searchCtr = requestCtr; searchCtr < grouped->count; searchCtr++) {
-			eOCT_fieldRequest* groupMember = eOCT_pool_access(grouped, searchCtr, 0);
-			if (groupMember->groupStatus_reg ||
-				(strcmp(request->groupName_opt, groupMember->groupName_opt) != 0)) {
-				// printf("%s %s are different groups or already grouped\n", request->groupName_opt, groupMember.groupName_opt);
-				continue;
-			}
-			if (sourceType != groupMember->providerType || sourceIndex != groupMember->providerIndex_reg) {
-				groupStatus = GROUP_FAILED;
-			}
-		}
-
-		// mark all as grouped if success
-		if (groupStatus == GROUP_FAILED) {
-			iOCT_registry_inst.success = false;
-		}
-		for (OCT_index searchCtr = 0; searchCtr < grouped->count; searchCtr++) {
-			eOCT_fieldRequest* groupMember = eOCT_pool_access(grouped, searchCtr, 0);
-			if (strcmp(request->groupName_opt, groupMember->groupName_opt) != 0) {
-				continue;
-			}
-			groupMember->groupStatus_reg = groupStatus;
-		}
-		request->groupStatus_reg = groupStatus;
-	}
-}
 static eOCT_pool* iOCT_registry_findGlobalPool(eOCT_fieldDescription field) {
 	if (!field.global_reg) {
 		return NULL;
