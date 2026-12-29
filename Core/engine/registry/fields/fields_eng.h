@@ -15,7 +15,7 @@ struct eOCT_fieldDescription {
     eOCT_dataTypes type;	// standard field types defined in fields.h
     size_t offset;			// offset from the start of the component struct
     eOCT_fieldProvider providerType;
-    eOCT_fieldTrigger onWrite_opt;
+    eOCT_fieldTrigger providerOnWriteCallback_opt;
 
     OCT_index providerIndex_reg;
     bool global_reg;

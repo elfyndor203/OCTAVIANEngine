@@ -460,7 +460,7 @@ static void iOCT_registry_distributeFields() {
 				ticket->providerTypeIndex = match.providerIndex_reg;
 				ticket->globalPool = iOCT_registry_findGlobalPool(match);
 
-				ticket->onWrite = match.onWrite_opt;	// TEMP_OCT
+				ticket->onWrite = match.providerOnWriteCallback_opt;	// TEMP_OCT
 
 				request->fulfilled_reg = true;
 				request->global_reg = match.global_reg;
