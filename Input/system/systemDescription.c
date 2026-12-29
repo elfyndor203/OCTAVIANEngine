@@ -58,7 +58,7 @@ void system_register_INPUT() {
         .type = eOCT_TYPE_INT64,    // need to change to AorB
         .offset = 0,
         .providerType = eOCT_FIELDPROVIDER_SINGLE,
-        .providerOnWriteCallback_opt = TEMP_OCT_keyEventCallback
+        .providerUpdateCallback_opt = TEMP_OCT_keyEventCallback
     };
 
     eOCT_singleDescription TEMP_OCT_JUPDATESINGLE = {
@@ -76,7 +76,7 @@ void system_register_INPUT() {
             .type = eOCT_TYPE_BUTTON,
             .offset = 0,
             .providerType = eOCT_FIELDPROVIDER_SINGLE,
-            .providerOnWriteCallback_opt = TEMP_OCT_keyEventCallback
+            .providerUpdateCallback_opt = TEMP_OCT_keyEventCallback
         },
         .keyCacheLocation = &iOCT_inputSystem_inst.keyPressSingleKey,
     };
@@ -88,7 +88,7 @@ void system_register_INPUT() {
             .type = eOCT_TYPE_BUTTON,
             .offset = 0,
             .providerType = eOCT_FIELDPROVIDER_SINGLE,
-            .providerOnWriteCallback_opt = TEMP_OCT_keyEventCallback
+            .providerUpdateCallback_opt = TEMP_OCT_keyEventCallback
         },
         .keyCacheLocation = &iOCT_inputSystem_inst.keyReleaseSingleKey
     };

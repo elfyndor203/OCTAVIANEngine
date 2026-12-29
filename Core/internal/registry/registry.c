@@ -69,6 +69,7 @@ void init_OCT_registry_initAllSystems() {
 		}
 	}
 }
+
 void init_OCT_registry_summary() {
 	eOCT_pool systemPool = iOCT_registry_inst.systems_free;
 	eOCT_systemDescription* systemArray = (eOCT_systemDescription*)systemPool.array;
@@ -447,7 +448,7 @@ static void iOCT_registry_distributeFields() {
 				ticket->providerTypeIndex = match.providerIndex_reg;
 				ticket->globalPool = iOCT_registry_findGlobalPool(match);
 
-				ticket->onWrite = match.providerOnWriteCallback_opt;	// TEMP_OCT
+				ticket->providerUpdateCallback = match.providerUpdateCallback_opt;	// TEMP_OCT
 
 				request->fulfilled_reg = true;
 				request->global_reg = match.global_reg;

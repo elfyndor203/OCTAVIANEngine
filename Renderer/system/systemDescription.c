@@ -75,43 +75,10 @@ void system_register_RENDERER() {
 }
 
 void system_register_WINDOW() {
-    eOCT_fieldDescription glfwKeys = {
-        .name = "glfwKeys",
-        .providerType = eOCT_FIELDPROVIDER_EVENT,
-        .offset = offsetof(iOCT_keyEvent, key),
-        .type = eOCT_TYPE_INT64
-    };
-    eOCT_fieldDescription glfwKeyPress = {
-        .name = "glfwKeyPress",
-        .providerType = eOCT_FIELDPROVIDER_EVENT,
-        .offset = offsetof(iOCT_keyEvent, pressed),
-        .type = eOCT_TYPE_BOOL8
-    };
-    eOCT_fieldDescription glfwKeyRelease = {
-        .name = "glfwKeyRelease",
-        .providerType = eOCT_FIELDPROVIDER_EVENT,
-        .offset = offsetof(iOCT_keyEvent, released),
-        .type = eOCT_TYPE_BOOL8
-    };
-    eOCT_fieldDescription keyFields[3] = { glfwKeys, glfwKeyPress, glfwKeyRelease };
-    eOCT_eventDescription keyEvents = {
-        .name = "keysEvents",
-        .providedFields = eOCT_generateFieldDescriptionPool(3, glfwKeys, glfwKeyPress, glfwKeyRelease, eOCT_END_FIELDS),
-        .stride = sizeof(iOCT_keyEvent),
-        .global = true,
-        .keyCacheLocation = &iOCT_windowSystem_inst.keyEventKey,
-    };
-
-    eOCT_fieldDescription mouseButton = {
-        .name = "glfwMouseButton",
-        .type = eOCT_TYPE_INT64,
-        .offset = offsetof(iOCT_mouseButtonEvent, button),
-        .providerType = eOCT_FIELDPROVIDER_EVENT
-    };
     eOCT_fieldDescription mouseButtonPress = {
-        .name = "glfwMouseButtonPress",
-        .type = eOCT_TYPE_BOOL8,
-        .offset = offsetof(iOCT_mouseButtonEvent, pressed),
+        .name = "octMouseButtonPress",
+        .type = eOCT_TYPE_BUTTON,
+        .offset = 0,
         .providerType = eOCT_FIELDPROVIDER_EVENT
     };
     eOCT_fieldDescription mouseButtonRelease = {

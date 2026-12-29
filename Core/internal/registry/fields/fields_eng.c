@@ -130,8 +130,8 @@ void* TEMP_OCT_field_startWrite(eOCT_fieldTicket ticket) {
 void TEMP_OCT_field_endWrite(eOCT_fieldTicket ticket, void* dataLoc) {
 	assert(dataLoc == iOCT_registry_inst.TEMP_OCT_WRITER);
 
-	if (ticket.onWrite) {
-		ticket.onWrite(dataLoc);
+	if (ticket.providerUpdateCallback) {
+		ticket.providerUpdateCallback(dataLoc);
 	}
 
 	iOCT_registry_inst.TEMP_OCT_WRITER = (void*)0;	// clear the writer after calling onWrite to protect against chain writes (for now)

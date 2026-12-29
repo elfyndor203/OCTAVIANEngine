@@ -15,10 +15,11 @@ struct eOCT_fieldDescription {
     eOCT_dataTypes type;	// standard field types defined in fields.h
     size_t offset;			// offset from the start of the component struct
     eOCT_fieldProvider providerType;
-    eOCT_fieldTrigger providerOnWriteCallback_opt;
+    eOCT_fieldTrigger providerUpdateCallback_opt;
 
     OCT_index providerIndex_reg;
     bool global_reg;
+    OCT_ID eventID_reg;
 };
 
 struct eOCT_fieldRequest {
@@ -28,11 +29,12 @@ struct eOCT_fieldRequest {
     eOCT_fieldProvider providerType;
     bool optional;
 
+    bool updateCallback_opt;
+
     OCT_index providerIndex_reg;
     size_t fieldOffset_reg;
     bool global_reg;
     bool fulfilled_reg;
-    int groupStatus_reg;
 };
 
 struct eOCT_fieldTicket {
@@ -45,9 +47,8 @@ struct eOCT_fieldTicket {
     bool global;
     eOCT_pool* globalPool;
 
-    eOCT_fieldTrigger onWrite;
+    eOCT_fieldTrigger providerUpdateCallback;
 };
-
 
 ///
 /// @param total Total number of fields being declared
