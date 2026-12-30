@@ -2,6 +2,7 @@
 #include "OCT_Core_eng.h"
 
 #include "inputSystem_int.h"
+#include "input/inputs_int.h"
 #include "interact/interactBox2D_int.h"
 
 void TEMP_OCT_keyEventCallback(void* dataLoc) {
@@ -13,17 +14,17 @@ void system_register_INPUT() {
     eOCT_fieldRequest buttonPress = eOCT_field_requestSubscribe("octButtonPress",eOCT_TYPE_BUTTON,
                                                                 eOCT_FIELDPROVIDER_EVENT, true, false,
                                                                 &iOCT_inputSystem_inst.buttonPressTicket,
-                                                                TEMP_OCT_keyEventCallback);
+                                                                iOCT_input_keyPressCallback);
 
     eOCT_fieldRequest buttonRelease = eOCT_field_requestSubscribe("octButtonRelease",eOCT_TYPE_BUTTON,
                                                                   eOCT_FIELDPROVIDER_EVENT, true, false,
                                                                   &iOCT_inputSystem_inst.buttonReleaseTicket,
-                                                                  TEMP_OCT_keyEventCallback);
+                                                                  iOCT_input_keyReleaseCallback);
 
     eOCT_fieldRequest mouseScroll = eOCT_field_requestSubscribe("octMouseScrollDelta",eOCT_TYPE_FLOAT32,
                                                                 eOCT_FIELDPROVIDER_EVENT, true, false,
                                                                 &iOCT_inputSystem_inst.mouseScrollTicket,
-                                                                TEMP_OCT_keyEventCallback);
+                                                                iOCT_input_mouseScrollCallback);
 
     eOCT_fieldRequest deltaTime = eOCT_field_requestRead("deltaFrameTime", eOCT_TYPE_DOUBLE64,
                                                          eOCT_FIELDPROVIDER_SINGLE, true, false,
