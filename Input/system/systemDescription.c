@@ -26,7 +26,7 @@ void system_register_INPUT() {
                                                                 &iOCT_inputSystem_inst.mouseScrollTicket,
                                                                 iOCT_input_mouseScrollCallback);
 
-    eOCT_fieldRequest deltaTime = eOCT_field_requestRead("deltaFrameTime", eOCT_TYPE_DOUBLE64,
+    eOCT_fieldRequest deltaTime = eOCT_field_requestRead("PUBLIC_FIELD_deltaFrameTime", eOCT_TYPE_DOUBLE64,
                                                          eOCT_FIELDPROVIDER_SINGLE, true, false,
                                                          &iOCT_inputSystem_inst.deltaTimeTicket);
     eOCT_componentDescription interactBox = {

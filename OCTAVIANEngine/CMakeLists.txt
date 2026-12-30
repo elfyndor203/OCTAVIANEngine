@@ -1,7 +1,7 @@
 add_library(OCTAVIANEngine STATIC
         internal/engine/engine.c
         SYSTEMS_BUILD/REGISTRATIONS.c
-        SYSTEMS_BUILD/scheduler.c
+        SYSTEMS_BUILD/SCHEDULE.c
         internal/system/engineSystem.h
         internal/system/types_int.h
         SYSTEMS_BUILD/HEADERS.h

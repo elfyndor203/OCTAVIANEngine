@@ -37,7 +37,7 @@ void system_register_WORLD() {
 		.providerType = eOCT_FIELDPROVIDER_COMPONENT
 	};
 	eOCT_fieldDescription transformParent = {
-		.name = "transformParent",
+		.name = "PUBLIC_FIELD_transformParent",
 		.type = eOCT_TYPE_LOCAL,
 		.providerType = eOCT_FIELDPROVIDER_COMPONENT,
 		.offset = offsetof(iOCT_transform2D, parentEntityHandle)
@@ -56,8 +56,8 @@ void system_register_WORLD() {
 	eOCT_fieldRequest deltaTime = {
 		.name = "PUBLIC_FIELD_deltaFrameTime",
 		.type = eOCT_TYPE_DOUBLE64,
-		.ticketCache = &iOCT_world_inst.deltaTimeTicket,
-		.providerType = eOCT_DATAPATTERN_SINGLE,
+		.ticketDestination = &iOCT_world_inst.deltaTimeTicket,
+		.providerType = eOCT_FIELDPROVIDER_SINGLE,
 		.optional = false
 	};
 	eOCT_systemDescription world = {

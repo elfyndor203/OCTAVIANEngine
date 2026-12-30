@@ -9,6 +9,8 @@
 #define OCT_LOCAL_NULL ((OCT_local) {OCT_GLOBAL_NULL, OCT_ID_NULL, OCT_ID_NULL})
 
 typedef uint64_t OCT_ID;
+typedef size_t OCT_count;
+typedef size_t OCT_size;
 
 typedef struct OCT_global {
 	OCT_ID systemID;

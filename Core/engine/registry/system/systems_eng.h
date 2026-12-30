@@ -14,6 +14,7 @@ struct eOCT_systemDescription {
 
     eOCT_contextInitFx contextInitFx;
     eOCT_systemInitFx systemInitFx;
+    OCT_count refreshHz;
     // eOCT_systemUpdateFx updateFx;
 
     OCT_ID systemID_reg; // provided by the registry
