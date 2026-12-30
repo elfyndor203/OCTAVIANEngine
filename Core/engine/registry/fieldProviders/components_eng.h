@@ -28,9 +28,9 @@ struct eOCT_componentDescription {
     const char* name;
     size_t stride;
     eOCT_pool providedFields;
-    eOCT_componentKey* keyCacheLocation;
+    eOCT_componentKey* keyDestination;
     eOCT_rootAttachmentFx rootAttachmentFx;
-    OCT_index entityHandleValueOffset;
+    OCT_index entityHandleValueOffset;      // components need to hold their own entity's handle
 
     bool sort;
     OCT_index sortValueOffset;

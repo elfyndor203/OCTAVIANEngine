@@ -10,40 +10,28 @@ void TEMP_OCT_keyEventCallback(void* dataLoc) {
 }
 
 void system_register_INPUT() {
-    eOCT_fieldRequest buttonPress = {
-        .name = "octButtonPress",
-        .type = eOCT_TYPE_BUTTON,
-        .optional = false,
-        .ticketDestination = &iOCT_inputSystem_inst.buttonPressTicket,
-        .providerType = eOCT_FIELDPROVIDER_EVENT
-    };
-    eOCT_fieldRequest buttonRelease = {
-        .name = "octButtonRelease",
-        .type = eOCT_TYPE_BUTTON,
-        .optional = false,
-        .ticketDestination = &iOCT_inputSystem_inst.buttonReleaseTicket,
-        .providerType = eOCT_FIELDPROVIDER_EVENT,
-    };
+    eOCT_fieldRequest buttonPress = eOCT_field_requestSubscribe("octButtonPress",eOCT_TYPE_BUTTON,
+                                                                eOCT_FIELDPROVIDER_EVENT, true, false,
+                                                                &iOCT_inputSystem_inst.buttonPressTicket,
+                                                                TEMP_OCT_keyEventCallback);
 
-    eOCT_fieldRequest mouseScroll = {
-        .name = "octMouseScrollDelta",
-        .type = eOCT_TYPE_FLOAT32,
-        .optional = false,
-        .ticketDestination = &iOCT_inputSystem_inst.mouseScrollTicket,
-        .providerType = eOCT_FIELDPROVIDER_EVENT
-    };
+    eOCT_fieldRequest buttonRelease = eOCT_field_requestSubscribe("octButtonRelease",eOCT_TYPE_BUTTON,
+                                                                  eOCT_FIELDPROVIDER_EVENT, true, false,
+                                                                  &iOCT_inputSystem_inst.buttonReleaseTicket,
+                                                                  TEMP_OCT_keyEventCallback);
 
-    eOCT_fieldRequest deltaTime = {
-        .name = "deltaFrameTime",
-        .type = eOCT_TYPE_DOUBLE64,
-        .optional = false,
-        .ticketDestination = &iOCT_inputSystem_inst.deltaTimeTicket,
-        .providerType = eOCT_FIELDPROVIDER_SINGLE
-    };
+    eOCT_fieldRequest mouseScroll = eOCT_field_requestSubscribe("octMouseScrollDelta",eOCT_TYPE_FLOAT32,
+                                                                eOCT_FIELDPROVIDER_EVENT, true, false,
+                                                                &iOCT_inputSystem_inst.mouseScrollTicket,
+                                                                TEMP_OCT_keyEventCallback);
+
+    eOCT_fieldRequest deltaTime = eOCT_field_requestRead("deltaFrameTime", eOCT_TYPE_DOUBLE64,
+                                                         eOCT_FIELDPROVIDER_SINGLE, true, false,
+                                                         &iOCT_inputSystem_inst.deltaTimeTicket);
 
     eOCT_componentDescription interactBox = {
         .name = "interactBox",
-        .keyCacheLocation = &iOCT_inputSystem_inst.interactBoxKey,
+        .keyDestination = &iOCT_inputSystem_inst.interactBoxKey,
         .providedFields = eOCT_POOL_EMPTY,
         .entityHandleValueOffset = offsetof(iOCT_interactBox2D, entity),
         .sort = true,
@@ -61,5 +49,5 @@ void system_register_INPUT() {
         .systemInitFx = system_init_INPUT
     };
 
-    iOCT_inputSystem_inst.systemID = eOCT_registry_registerSystem(inputSystem);
+    iOCT_inputSystem_inst.systemID = eOCT_system_register(inputSystem);
 }

@@ -39,7 +39,7 @@ void system_register_RENDERER() {
         .providedFields = eOCT_POOL_EMPTY,
         .rootAttachmentFx = iOCT_sprite2D_root,
         .stride = sizeof(iOCT_sprite2D),
-        .keyCacheLocation = &iOCT_renderer_inst.sprite2DKey,
+        .keyDestination = &iOCT_renderer_inst.sprite2DKey,
         .sortValueOffset = offsetof(iOCT_sprite2D, sortKey),
         .entityHandleValueOffset = offsetof(iOCT_sprite2D, entityHandle)
     };
@@ -47,7 +47,7 @@ void system_register_RENDERER() {
         .name = "camera2D",
         .providedFields = eOCT_POOL_EMPTY,
         .rootAttachmentFx = NULL,
-        .keyCacheLocation = &iOCT_renderer_inst.camera2DKey,
+        .keyDestination = &iOCT_renderer_inst.camera2DKey,
         .sortValueOffset = eOCT_POOL_SORT_NONE,
         .stride = sizeof(iOCT_camera2D),
         .entityHandleValueOffset = offsetof(iOCT_camera2D, entityHandle)
@@ -71,7 +71,7 @@ void system_register_RENDERER() {
         .contextInitFx = iOCT_renderer_contextSetup
     };
 
-    iOCT_renderer_inst.systemID = eOCT_registry_registerSystem(rendererSystem);
+    iOCT_renderer_inst.systemID = eOCT_system_register(rendererSystem);
 }
 
 void system_register_WINDOW() {
@@ -94,7 +94,7 @@ void system_register_WINDOW() {
             .name = "octButtonPress",
             .type = eOCT_TYPE_BUTTON,
             .offset = 0,
-            .providerType = eOCT_FIELDPROVIDER_SINGLE
+            .providerType = eOCT_FIELDPROVIDER_EVENT
         }
     };
     eOCT_eventDescription octButtonRelease = {
@@ -105,7 +105,7 @@ void system_register_WINDOW() {
             .name = "octButtonRelease",
             .type = eOCT_TYPE_BUTTON,
             .offset = 0,
-            .providerType = eOCT_FIELDPROVIDER_SINGLE
+            .providerType = eOCT_FIELDPROVIDER_EVENT
         }
     };
     eOCT_eventDescription mouseScrollDelta = {
@@ -138,5 +138,5 @@ void system_register_WINDOW() {
         .systemInitFx = system_init_WINDOW
     };
 
-    iOCT_windowSystem_inst.systemID = eOCT_registry_registerSystem(windowSystem);
+    iOCT_windowSystem_inst.systemID = eOCT_system_register(windowSystem);
 }

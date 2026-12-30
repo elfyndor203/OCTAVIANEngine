@@ -8,8 +8,6 @@
 struct iOCT_windowSystem {
 	OCT_ID systemID;
 
-	eOCT_eventKey keyEventKey;
-	eOCT_eventKey mouseButtonPressEventKey;
 	// eOCT_eventKey mouseMoveEventKey;
 	eOCT_eventKey mouseScrollEventKey;
 	// eOCT_singleKey focusedCameraMatrixKey;

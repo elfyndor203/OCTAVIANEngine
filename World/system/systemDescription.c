@@ -47,7 +47,7 @@ void system_register_WORLD() {
 		.name = "transform2D",
 		.stride = sizeof(iOCT_transform2D),
 		.providedFields = eOCT_generateFieldDescriptionPool(6, position, rotation, scaleX, scaleY, matrix2D, transformParent, eOCT_END_FIELDS),
-		.keyCacheLocation = &iOCT_world_inst.transform2DKey,
+		.keyDestination = &iOCT_world_inst.transform2DKey,
 		.rootAttachmentFx = iOCT_transform2D_generateRoot,
 		.sortValueOffset = offsetof(iOCT_transform2D, depth),
 		.entityHandleValueOffset = offsetof(iOCT_transform2D, entityHandle)
@@ -61,5 +61,5 @@ void system_register_WORLD() {
 		.systemInitFx = iOCT_world_init
 	};
 
-	iOCT_world_inst.systemID = eOCT_registry_registerSystem(world);
+	iOCT_world_inst.systemID = eOCT_system_register(world);
 }

@@ -28,7 +28,7 @@ void system_register_PHYSICS() {
         .sortValueOffset = eOCT_POOL_SORT_NONE,
         .stride = sizeof(iOCT_physics2D_b2),
         .rootAttachmentFx = NULL,
-        .keyCacheLocation = &iOCT_physicsSystem_inst.physics2DKey
+        .keyDestination = &iOCT_physicsSystem_inst.physics2DKey
     };
 
     eOCT_dataPoolDescription distance2D = {
@@ -90,5 +90,5 @@ void system_register_PHYSICS() {
         .systemInitFx = iOCT_physicsSystem_init
     };
 
-    iOCT_physicsSystem_inst.systemID = eOCT_registry_registerSystem(physicsSystem);
+    iOCT_physicsSystem_inst.systemID = eOCT_system_register(physicsSystem);
 }

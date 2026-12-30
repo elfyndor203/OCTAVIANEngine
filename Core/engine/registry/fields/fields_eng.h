@@ -25,7 +25,7 @@ struct eOCT_fieldDescription {
     eOCT_providerCallback providerUpdateCallback_opt;
 
     OCT_index providerIndex_reg;
-    bool global_reg;
+    bool global_reg;    // determined by provider
     OCT_ID eventID_reg;
 };
 
@@ -55,7 +55,7 @@ struct eOCT_fieldTicket {
     bool global;
     eOCT_pool* globalPool;
 
-    eOCT_providerCallback providerUpdateCallback;
+    eOCT_providerCallback providerOnWriteCallback; // to call on write
 };
 
 ///

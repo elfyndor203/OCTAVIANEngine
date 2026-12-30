@@ -9,9 +9,12 @@ struct iOCT_globals {
     uint64_t frameCount;
     uint64_t timeCountMs;
 
-    eOCT_pool globalSingles;
-    eOCT_pool globalEvents;
-    eOCT_pool globalDataPools;
+    eOCT_pool globalSingles;    // a pool of all global single fields
+    eOCT_pool globalEvents;     // a pool of all global event fields
+    eOCT_pool globalEventCallbacks;
+    eOCT_pool globalDataPools;  // a pool of mapped pools
 };
 
 extern iOCT_globals iOCT_globals_inst;
+
+void iOCT_globals_registerCallback(OCT_index eventTypeIndex, eOCT_subscriberCallback callback);

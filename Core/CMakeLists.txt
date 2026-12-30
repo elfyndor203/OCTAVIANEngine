@@ -71,7 +71,7 @@ add_library(Core STATIC
         internal/ECS/singles/singles_eng.c
         internal/registry/fields/fields_eng.c
         engine/registry/system/systems_eng.h
-        engine/registry/system/systems.c
+        internal/registry/systems/systems_eng.c
         internal/registry/fieldProviders/components/components_int.h
         internal/registry/fieldProviders/components/components_int.c
         internal/ECS/entities/entities_eng.c
@@ -80,6 +80,13 @@ add_library(Core STATIC
         internal/ECS/entityContexts/entityContext_int.c
         internal/registry/fields/fields_int.c
         internal/registry/fields/fields_int.h
+        internal/registry/fieldProviders/dataPools/dataPools_int.c
+        internal/registry/fieldProviders/dataPools/dataPools_int.h
+        internal/registry/fieldProviders/events/events_int.c
+        internal/registry/fieldProviders/events/events_int.h
+        internal/registry/fieldProviders/singles/singles_eng.c
+        internal/registry/fieldProviders/singles/singles_int.c
+        internal/registry/fieldProviders/singles/singles_int.h
 )
 
 target_include_directories(Core

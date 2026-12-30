@@ -16,9 +16,9 @@ void system_register_systemEx() {
 
 	// FOR EACH SYSTEM
 		// Describe each field request:
-			eOCT_fieldRequest heightReq = { "height", eOCT_TYPE_FLOAT32, NULL, true };
-			eOCT_fieldRequest widthReq = { "width", eOCT_TYPE_FLOAT32, NULL, true };
-			eOCT_fieldRequest mightNeed = { "depth", eOCT_TYPE_FLOAT32, NULL, true };
+			eOCT_fieldRequest heightReq = { "height", eOCT_TYPE_FLOAT32, eOCT_FIELDPROVIDER_COMPONENT, true };
+			eOCT_fieldRequest widthReq = { "width", eOCT_TYPE_FLOAT32, eOCT_FIELDPROVIDER_COMPONENT, true };
+			eOCT_fieldRequest mightNeed = { "depth", eOCT_TYPE_FLOAT32, eOCT_FIELDPROVIDER_COMPONENT, true };
 			eOCT_fieldRequest keys = {
 				.name = "glfwKeys",
 				.type = eOCT_TYPE_INT64,
@@ -66,5 +66,5 @@ void system_register_systemEx() {
 		.systemInitFx = system_init_systemEx
 	};
 
-	iOCT_systemEx_inst.systemID = eOCT_registry_registerSystem(templateSystem);
+	iOCT_systemEx_inst.systemID = eOCT_system_register(templateSystem);
 }

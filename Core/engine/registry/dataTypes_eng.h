@@ -1,4 +1,5 @@
 #pragma once
+#include "hardware/buttons.h"
 
 #define eOCT_DATAUNION_SIZE 36
 
@@ -50,6 +51,7 @@ union eOCT_dataUnion {
     OCT_vec3 vec3;
     OCT_vec4 vec4;
     OCT_mat3 mat3;
+    OCT_BUTTON button;
 
     char opaque[eOCT_DATAUNION_SIZE];
 };

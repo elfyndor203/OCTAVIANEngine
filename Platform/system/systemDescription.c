@@ -40,5 +40,5 @@ void system_register_PLATFORM() {
         .systemInitFx = iOCT_platformSystem_init
     };
 
-    iOCT_platformSystem_inst.systemID = eOCT_registry_registerSystem(platformSystem);
+    iOCT_platformSystem_inst.systemID = eOCT_system_register(platformSystem);
 }

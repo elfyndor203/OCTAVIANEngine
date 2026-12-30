@@ -19,4 +19,4 @@ struct eOCT_systemDescription {
     OCT_ID systemID_reg; // provided by the registry
 };
 
-OCT_ID eOCT_registry_registerSystem(eOCT_systemDescription systemDescription);
+OCT_ID eOCT_system_register(eOCT_systemDescription systemDescription);
