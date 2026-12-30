@@ -13,34 +13,34 @@ void iOCT_window_keyCallback(GLFWwindow* window, int key, int scancode, int acti
         return;
     }
 
-    OCT_buttonStates octAction;
+    OCT_BUTTON octButton = iOCT_getOCTButtonFromGLFW(key, false);
+    eOCT_dataUnion dataUnion = {
+        .button = octButton
+    };
     if (action == GLFW_PRESS) {
-        octAction = OCT_BUTTONSTATE_PRESSED;
+        eOCT_event_broadcastGlobal(iOCT_windowSystem_inst.octButtonPressEventKey, dataUnion);
     }
     else {
-        octAction = OCT_BUTTONSTATE_RELEASED;
+        eOCT_event_broadcastGlobal(iOCT_windowSystem_inst.octButtonReleaseEventKey, dataUnion);
     }
 
-    iOCT_keyEvent keyEvent = {
-        .key = iOCT_getOCTButtonFromGLFW(key, false),
-        .pressed = (octAction == OCT_BUTTONSTATE_PRESSED),
-        .released = (octAction == OCT_BUTTONSTATE_RELEASED)
-    };
-
-    eOCT_event_broadcastGlobal(iOCT_windowSystem_inst.keyEventKey, &keyEvent);
 }
 
 void iOCT_window_mouseButtonCallback(GLFWwindow* window, int button, int action, int modifiers) {
     if (!(action == GLFW_PRESS || action == GLFW_RELEASE)) {
         return;
     }
-    iOCT_mouseButtonEvent mouseButtonEvent = {
-        .button = iOCT_getOCTButtonFromGLFW(button, true),
-        .pressed = (action == GLFW_PRESS),
-        .released = (action == GLFW_RELEASE)
-    };
 
-    eOCT_event_broadcastGlobal(iOCT_windowSystem_inst.mouseButtonEventKey, &mouseButtonEvent);
+    OCT_BUTTON octButton = iOCT_getOCTButtonFromGLFW(button, true);
+    eOCT_dataUnion dataUnion = {
+        .button = octButton
+    };
+    if (action == GLFW_PRESS) {
+        eOCT_event_broadcastGlobal(iOCT_windowSystem_inst.octButtonPressEventKey, dataUnion);
+    }
+    else {
+        eOCT_event_broadcastGlobal(iOCT_windowSystem_inst.octButtonReleaseEventKey, dataUnion);
+    }
 }
 
 void iOCT_window_mouseMoveCallback(GLFWwindow* window, double xPos, double yPos) {
@@ -55,11 +55,8 @@ void iOCT_window_mouseMoveCallback(GLFWwindow* window, double xPos, double yPos)
 }
 
 void iOCT_window_mouseScrollCallback(GLFWwindow* window, double xOffset, double yOffset) {
-    iOCT_mouseScrollEvent mouseScrollEvent = {
-        .yDelta = (float)yOffset,
-    };
-
-    eOCT_event_broadcastGlobal(iOCT_windowSystem_inst.mouseScrollEventKey, &mouseScrollEvent);
+    eOCT_dataUnion dataUnion = {.float32 = (float)yOffset};
+    eOCT_event_broadcastGlobal(iOCT_windowSystem_inst.mouseScrollEventKey, dataUnion);
 }
 
 void iOCT_window_resizeCallback(GLFWwindow* window, int width, int height) {}

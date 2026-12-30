@@ -1,5 +1,5 @@
-#include "ECS/dataPatterns/components_eng.h"
-#include "ECS/dataPatterns/components/components_int.h"
+#include "registry/fieldProviders/components_eng.h"
+#include "registry/fieldProviders/components/components_int.h"
 
 #include "registry/registry_eng.h"
 

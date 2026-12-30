@@ -10,7 +10,6 @@
 #include "systemDescription_physics.h"
 
 void init_OCT_registerAllSystems() {
-
 	system_register_PLATFORM();
 	system_register_WORLD();
 	system_register_WINDOW();

@@ -9,7 +9,7 @@
 typedef struct eOCT_systemDescription eOCT_systemDescription;
 
 /// <summary>
-/// Describes one public field in a component provided by the system.
+/// Describes one field provided by the system, contained in a type of fieldProvider.
 /// Leave all _reg fields blank.
 /// Do not describe private fields.
 /// { "name", eOCT_FIELDTYPE, offsetof(field) }

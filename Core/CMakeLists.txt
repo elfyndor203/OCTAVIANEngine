@@ -61,23 +61,32 @@ add_library(Core STATIC
         engine/registry/dataTypes_eng.h
         internal/events/pubEvents.c
         internal/events/pubEvents_int.h
-        engine/ECS/dataPatterns/components_eng.h
-        engine/ECS/dataPatterns/dataPools_eng.h
-        engine/ECS/dataPatterns/events_eng.h
-        engine/ECS/dataPatterns/singles_eng.h
-        internal/ECS/dataPatterns/components/components_eng.c
-        internal/ECS/dataPatterns/dataPools/dataPools_eng.c
-        internal/ECS/dataPatterns/events/events_eng.c
+        engine/registry/fieldProviders/components_eng.h
+        engine/registry/fieldProviders/dataPools_eng.h
+        engine/registry/fieldProviders/events_eng.h
+        engine/registry/fieldProviders/singles_eng.h
+        internal/registry/fieldProviders/components/components_eng.c
+        internal/registry/fieldProviders/dataPools/dataPools_eng.c
+        internal/registry/fieldProviders/events/events_eng.c
         internal/ECS/singles/singles_eng.c
         internal/registry/fields/fields_eng.c
         engine/registry/system/systems_eng.h
-        engine/registry/system/systems.c
-        internal/ECS/dataPatterns/components/components_int.h
-        internal/ECS/dataPatterns/components/components_int.c
+        internal/registry/systems/systems_eng.c
+        internal/registry/fieldProviders/components/components_int.h
+        internal/registry/fieldProviders/components/components_int.c
         internal/ECS/entities/entities_eng.c
         internal/ECS/entities/entities.c
         internal/ECS/entityContexts/entityContexts_eng.c
         internal/ECS/entityContexts/entityContext_int.c
+        internal/registry/fields/fields_int.c
+        internal/registry/fields/fields_int.h
+        internal/registry/fieldProviders/dataPools/dataPools_int.c
+        internal/registry/fieldProviders/dataPools/dataPools_int.h
+        internal/registry/fieldProviders/events/events_int.c
+        internal/registry/fieldProviders/events/events_int.h
+        internal/registry/fieldProviders/singles/singles_eng.c
+        internal/registry/fieldProviders/singles/singles_int.c
+        internal/registry/fieldProviders/singles/singles_int.h
 )
 
 target_include_directories(Core

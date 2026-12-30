@@ -11,7 +11,7 @@ void system_register_PHYSICS() {
     eOCT_fieldDescription box2DWorld = {
         .name = "box2DWorld",
         .offset = 0,
-        .providerType = eOCT_DATAPATTERN_SINGLE,
+        .providerType = eOCT_FIELDPROVIDER_SINGLE,
         .type = eOCT_TYPE_CUSTOM
     };
     eOCT_singleDescription box2DWorldSingle = {
@@ -28,7 +28,7 @@ void system_register_PHYSICS() {
         .sortValueOffset = eOCT_POOL_SORT_NONE,
         .stride = sizeof(iOCT_physics2D_b2),
         .rootAttachmentFx = NULL,
-        .keyCacheLocation = &iOCT_physicsSystem_inst.physics2DKey
+        .keyDestination = &iOCT_physicsSystem_inst.physics2DKey
     };
 
     eOCT_dataPoolDescription distance2D = {
@@ -53,30 +53,30 @@ void system_register_PHYSICS() {
     eOCT_fieldRequest transform2D = {
         .name = "PUBLIC_FIELD_globalTransform2D",
         .optional = false,
-        .ticketCache = &iOCT_physicsSystem_inst.globalMatrix2DTicket,
+        .ticketDestination = &iOCT_physicsSystem_inst.globalMatrix2DTicket,
         .type = eOCT_TYPE_MAT3,
-        .providerType = eOCT_DATAPATTERN_COMPONENT
+        .providerType = eOCT_FIELDPROVIDER_COMPONENT
     };
     eOCT_fieldRequest position2D = {
         .name = "PUBLIC_FIELD_position",
         .optional = false,
-        .ticketCache = &iOCT_physicsSystem_inst.position2DTicket,
+        .ticketDestination = &iOCT_physicsSystem_inst.position2DTicket,
         .type = eOCT_TYPE_VEC2,
-        .providerType = eOCT_DATAPATTERN_COMPONENT
+        .providerType = eOCT_FIELDPROVIDER_COMPONENT
     };
     eOCT_fieldRequest rotation2D = {
         .name = "PUBLIC_FIELD_rotation",
         .optional = false,
-        .ticketCache = &iOCT_physicsSystem_inst.rotationTicket,
+        .ticketDestination = &iOCT_physicsSystem_inst.rotationTicket,
         .type = eOCT_TYPE_FLOAT32,
-        .providerType = eOCT_DATAPATTERN_COMPONENT
+        .providerType = eOCT_FIELDPROVIDER_COMPONENT
     };
     eOCT_fieldRequest transformParent = {
         .name = "PUBLIC_FIELD_transformParent",
         .optional = false,
-        .ticketCache = &iOCT_physicsSystem_inst.transformParentTicket,
-        .type = eOCT_TYPE_HANDLE_LOCAL,
-        .providerType = eOCT_DATAPATTERN_COMPONENT
+        .ticketDestination = &iOCT_physicsSystem_inst.transformParentTicket,
+        .type = eOCT_TYPE_LOCAL,
+        .providerType = eOCT_FIELDPROVIDER_COMPONENT
     };
 
     eOCT_systemDescription physicsSystem = {
@@ -90,5 +90,5 @@ void system_register_PHYSICS() {
         .systemInitFx = iOCT_physicsSystem_init
     };
 
-    iOCT_physicsSystem_inst.systemID = eOCT_registry_registerSystem(physicsSystem);
+    iOCT_physicsSystem_inst.systemID = eOCT_system_register(physicsSystem);
 }

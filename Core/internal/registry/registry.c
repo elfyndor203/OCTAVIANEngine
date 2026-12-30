@@ -17,15 +17,10 @@
 #include "globals/globals_int.h"
 #include "registry/system/systems_eng.h"
 
-#define GROUP_UNSET 0
-#define GROUP_FAILED (-1)
-#define GROUP_SUCCESS 1
-
-static bool iOCT_registry_findField(const char* fieldName, eOCT_fieldDescription* fieldOut);
 static eOCT_pool* iOCT_registry_findGlobalPool(eOCT_fieldDescription field);
 static void iOCT_registry_distributeFields();
 static void iOCT_registry_checkGroups();
-static void iOCT_registry_buildGlobalKeys();
+static void iOCT_registry_finishGlobalKeys();
 
 iOCT_registry iOCT_registry_inst = { 0 }; 
 
@@ -33,6 +28,7 @@ iOCT_registry iOCT_registry_inst = { 0 };
 void init_OCT_registry_init() {
 	iOCT_registry_inst.systems_free = eOCT_pool_open(OCT_ID_REGISTRY, eOCT_POOL_CAPACITY_DEFAULT, sizeof(eOCT_systemDescription));
 	iOCT_registry_inst.fields = eOCT_pool_open(OCT_ID_REGISTRY, eOCT_POOL_CAPACITY_DEFAULT, sizeof(eOCT_fieldDescription));
+	iOCT_registry_inst.requests = eOCT_pool_open(OCT_ID_REGISTRY, eOCT_POOL_CAPACITY_DEFAULT, sizeof(eOCT_fieldRequest));
 
 	iOCT_registry_inst.components = eOCT_pool_open(OCT_ID_REGISTRY, eOCT_POOL_CAPACITY_DEFAULT, sizeof(eOCT_componentDescription));
 	iOCT_registry_inst.globalDataPools = eOCT_pool_open(OCT_ID_REGISTRY, eOCT_POOL_CAPACITY_DEFAULT, sizeof(eOCT_dataPoolDescription));
@@ -41,17 +37,19 @@ void init_OCT_registry_init() {
 	iOCT_registry_inst.localEvents = eOCT_pool_open(OCT_ID_REGISTRY, eOCT_POOL_CAPACITY_DEFAULT, sizeof(eOCT_eventDescription));
 	iOCT_registry_inst.globalSingles = eOCT_pool_open(OCT_ID_REGISTRY, eOCT_POOL_CAPACITY_DEFAULT, sizeof(eOCT_singleDescription));
 	iOCT_registry_inst.localSingles = eOCT_pool_open(OCT_ID_REGISTRY, eOCT_POOL_CAPACITY_DEFAULT, sizeof(eOCT_singleDescription));
+
 	iOCT_registry_inst.contextInitFxs = eOCT_pool_open(OCT_ID_REGISTRY, eOCT_POOL_CAPACITY_DEFAULT, sizeof(eOCT_contextInitFx));
-	iOCT_registry_inst.fieldGroups_free = eOCT_pool_open(OCT_ID_REGISTRY, eOCT_POOL_CAPACITY_DEFAULT, sizeof(eOCT_fieldRequest));
 	iOCT_registry_inst.success = true;
 
+	// iOCT_registry_inst.TEMP_OCT_WRITERLOC = TEMP_OCT_FIELDS_RESERVE_WRITE_ADDRESS();
 	printf("| Registry initialized\n");
 }
-void init_OCT_registry_distributeTickets() {
+
+void init_OCT_registry_distributeAccess() {
 	iOCT_registry_distributeFields();
-	iOCT_registry_checkGroups();
-	iOCT_registry_buildGlobalKeys();
+	iOCT_registry_finishGlobalKeys();
 }
+
 void init_OCT_registry_initAllSystems() {
 	printf("INIT ALL SYSTEMS\n");
 	eOCT_systemDescription system;
@@ -68,6 +66,7 @@ void init_OCT_registry_initAllSystems() {
 		}
 	}
 }
+
 void init_OCT_registry_summary() {
 	eOCT_pool systemPool = iOCT_registry_inst.systems_free;
 	eOCT_systemDescription* systemArray = (eOCT_systemDescription*)systemPool.array;
@@ -159,16 +158,16 @@ void init_OCT_registry_summary() {
 			request = requestArray[requestCtr];
 			if (request.fulfilled_reg) {
 				switch (request.providerType) {
-				case eOCT_DATAPATTERN_COMPONENT:
+				case eOCT_FIELDPROVIDER_COMPONENT:
 					printf("C ");
 					break;
-				case eOCT_DATAPATTERN_DATAPOOL:
+				case eOCT_FIELDPROVIDER_DATAPOOL:
 					printf("D ");
 					break;
-				case eOCT_DATAPATTERN_EVENT:
+				case eOCT_FIELDPROVIDER_EVENT:
 					printf("E ");
 					break;
-				case eOCT_DATAPATTERN_SINGLE:
+				case eOCT_FIELDPROVIDER_SINGLE:
 					printf("S ");
 					break;
 				default:
@@ -184,18 +183,6 @@ void init_OCT_registry_summary() {
 			}
 			printf(" | %s\n", request.name);
 		}
-	}
-
-	printf("\nRequest grouping status:\n");
-	for (OCT_index groupCtr = 0; groupCtr < iOCT_registry_inst.fieldGroups_free.count; groupCtr++) {
-		eOCT_fieldRequest* requestPtr = eOCT_pool_access(&iOCT_registry_inst.fieldGroups_free, groupCtr, 0);
-		if (requestPtr->groupStatus_reg == GROUP_SUCCESS) {
-			printf("Success | ");
-			printf("Group: %s | ", requestPtr->groupName_opt);
-		} else {
-			printf("Failed: ");
-		}
-		printf("Field: %s\n", requestPtr->name);
 	}
 
 	printf("\nStatus: ");
@@ -231,11 +218,11 @@ void init_OCT_registry_cleanup() {
 			providedFieldsPool = &dataPool->providedFields;
 			eOCT_pool_free(providedFieldsPool);
 		}
-		for (OCT_index eventsCtr = 0; eventsCtr < eventsPool->count; eventsCtr++) {
-			eOCT_eventDescription* event = eOCT_pool_access(eventsPool, eventsCtr, 0);
-			providedFieldsPool = &event->providedFields;
-			eOCT_pool_free(providedFieldsPool);
-		}
+		// for (OCT_index eventsCtr = 0; eventsCtr < eventsPool->count; eventsCtr++) {
+		// 	eOCT_eventDescription* event = eOCT_pool_access(eventsPool, eventsCtr, 0);
+		// 	providedFieldsPool = &event->providedFields;
+		// 	eOCT_pool_free(providedFieldsPool);
+		// }
 		// singles and fieldRequests don't contain pools
 
 		eOCT_pool_free(componentsPool);
@@ -245,155 +232,11 @@ void init_OCT_registry_cleanup() {
 		eOCT_pool_free(requestsPool);
 	}
 	eOCT_pool_free(systemPool);
-	eOCT_pool_free(&iOCT_registry_inst.fieldGroups_free);
 }
 #pragma endregion
 
-#pragma region dataPattern registration
-void iOCT_registry_registerComponent(eOCT_componentDescription* componentDesc) {
-	OCT_index componentIndex;
-	eOCT_componentDescription* registryEntry = (eOCT_componentDescription*)eOCT_pool_addEntryNew(&iOCT_registry_inst.components, componentDesc, &componentIndex);	// store a stable copy in the registry
-	componentDesc->componentTypeIndex_reg = componentIndex;	// inform the system of its component's index
-	registryEntry->componentTypeIndex_reg = componentIndex;
-
-	if (componentDesc->keyCacheLocation) {
-		eOCT_componentKey key = {
-			.name = componentDesc->name,
-			.componentTypeIndex = componentDesc->componentTypeIndex_reg,
-			.entityHandleValueOffset = componentDesc->entityHandleValueOffset
-		};
-		*componentDesc->keyCacheLocation = key;
-	}
-	else {
-		OCT_ERROR_LOG(OCT_ERR_NOT_PROVIDED, "Ticket cache location not provided, component cannot be accessed without a ticket.");
-	}
-}
-void iOCT_registry_registerDataPool(eOCT_dataPoolDescription* dataPoolDesc) {
-	OCT_index dataPoolIndex;
-	eOCT_dataPoolDescription* registryEntry;
-
-	if (dataPoolDesc->global) {
-		registryEntry = (eOCT_dataPoolDescription*)eOCT_pool_addEntryNew(&iOCT_registry_inst.globalDataPools, dataPoolDesc, &dataPoolIndex);
-	} else {
-		registryEntry = (eOCT_dataPoolDescription*)eOCT_pool_addEntryNew(&iOCT_registry_inst.localDataPools, dataPoolDesc, &dataPoolIndex);
-	}
-	dataPoolDesc->dataPoolTypeIndex_reg = dataPoolIndex;
-	registryEntry->dataPoolTypeIndex_reg = dataPoolIndex;
-
-	if (dataPoolDesc->keyCacheLocation) {
-		eOCT_dataPoolKey key = {
-			.name = dataPoolDesc->name,
-			.dataPoolTypeIndex = dataPoolDesc->dataPoolTypeIndex_reg,
-			.global = dataPoolDesc->global,
-			.globalMappedPool = NULL	// set later
-		};
-		*dataPoolDesc->keyCacheLocation = key;
-	}
-}
-void iOCT_registry_registerEvent(eOCT_eventDescription* eventDesc) {
-	OCT_index eventIndex;
-	eOCT_eventDescription* registryEntry;
-
-	if (eventDesc->global) {
-		registryEntry = (eOCT_eventDescription*)eOCT_pool_addEntryNew(&iOCT_registry_inst.globalEvents, eventDesc, &eventIndex);
-	} else {
-		registryEntry = (eOCT_eventDescription*)eOCT_pool_addEntryNew(&iOCT_registry_inst.localEvents, eventDesc, &eventIndex);
-	}
-	eventDesc->eventTypeIndex_reg = eventIndex;
-	registryEntry->eventTypeIndex_reg = eventIndex;
-
-	if (eventDesc->keyCacheLocation) {
-		eOCT_eventKey key = {
-			.name = eventDesc->name,
-			.eventTypeIndex = eventDesc->eventTypeIndex_reg,
-			.global = eventDesc->global,
-			.globalEventPool = NULL		// set later
-		};
-		*eventDesc->keyCacheLocation = key;
-	}
-}
-void iOCT_registry_registerSingle(eOCT_singleDescription* singleDesc) {
-	// assert(singleDesc->global && "Context local singles not yet implemented");
-	OCT_index singleIndex;
-	eOCT_singleDescription* registryEntry;
-
-	if (singleDesc->global) {
-		registryEntry = (eOCT_singleDescription*)eOCT_pool_addEntryOld(&iOCT_registry_inst.globalSingles, &singleIndex);
-	} else {
-		registryEntry = (eOCT_singleDescription*)eOCT_pool_addEntryOld(&iOCT_registry_inst.localSingles, &singleIndex);
-	}
-	singleDesc->singleTypeIndex_reg = singleIndex;
-	*registryEntry = *singleDesc;
-
-	if (singleDesc->keyCacheLocation) {
-		eOCT_singleKey key = {
-			.name = singleDesc->name,
-			.singleTypeIndex = singleDesc->singleTypeIndex_reg,
-			.global = singleDesc->global,
-			.globalPool = NULL
-		};
-		*singleDesc->keyCacheLocation = key;
-	}
-}
-
-OCT_index iOCT_registry_registerFields(eOCT_pool providedFields, OCT_ID systemID, OCT_index providerIndex, bool global) {
-	if (eOCT_pool_isEmpty(providedFields)) {
-		printf("%13c No public fields\n", ' ');
-		return 0;
-	}
-
-	eOCT_fieldDescription* fieldArray = (eOCT_fieldDescription*)providedFields.array;
-	eOCT_fieldDescription* field;
-	eOCT_fieldDescription* fieldDestination;
-	OCT_index fieldCtr = 0;
-	for (fieldCtr = 0; fieldCtr < providedFields.count; fieldCtr++) {
-		field = &fieldArray[fieldCtr];
-		iOCT_registry_registerField(field, fieldCtr, systemID, providerIndex, global);
-	}
-
-	printf("%13c Fields: %zu\n", ' ', providedFields.count);
-	return fieldCtr;
-}
-void iOCT_registry_registerField(eOCT_fieldDescription* field, OCT_index fieldNum, OCT_ID systemID, OCT_index providerIndex, bool global) {
-	printf("%02"PRIu64".%02zu.%02zu| %4cField: %-15s | ", systemID, providerIndex, fieldNum, ' ', field->name);
-
-	if (iOCT_registry_findField(field->name, NULL)) {	// check for duplicates
-		printf("Failed: Field already exists\n");
-		iOCT_registry_inst.success = false;
-	}
-
-	else {
-		field->providerIndex_reg = providerIndex;
-		field->global_reg = global;
-
-		eOCT_fieldDescription* fieldDestination = (eOCT_fieldDescription*)eOCT_pool_addEntryOld(&iOCT_registry_inst.fields, NULL);	// add field to the registry
-		*fieldDestination = *field;
-		printf("Success\n");
-	}
-}
-#pragma endregion
-
-#pragma region helpers
-static bool iOCT_registry_findField(const char* fieldName, eOCT_fieldDescription* fieldOut) {
-	eOCT_pool* fields = &iOCT_registry_inst.fields;
-	//printf("Number of fields in registry: %d\n", fields->count);
-	eOCT_fieldDescription* fieldArray = (eOCT_fieldDescription*)fields->array;
-	eOCT_fieldDescription targetField;
-	int fieldCtr = 0;
-
-	for (fieldCtr = 0; fieldCtr < fields->count; fieldCtr++) {		// check every field in the registry
-		targetField = fieldArray[fieldCtr];
-		if (strcmp(targetField.name, fieldName) == 0 && targetField.providerType == targetField.providerType) {
-			if (fieldOut) {
-				*fieldOut = targetField;
-			}
-			return true;
-		}
-	}
-	return false;
-}
-// fills in global pools for global events
-static void iOCT_registry_buildGlobalKeys() {
+// fills in global pools for global fieldProviders
+static void iOCT_registry_finishGlobalKeys() {
 	eOCT_pool systemPool = iOCT_registry_inst.systems_free;
 	eOCT_systemDescription* systemArray = (eOCT_systemDescription*)systemPool.array;
 
@@ -407,8 +250,8 @@ static void iOCT_registry_buildGlobalKeys() {
 			eOCT_eventDescription* event = (eOCT_eventDescription*)eOCT_pool_access(eventPool, eventCtr, 0);
 			eOCT_eventKey* key = event->keyCacheLocation;
 			if (key->global) {
-				key->globalEventPool = (eOCT_pool*)eOCT_pool_access(&iOCT_globals_inst.globalEvents.eventPools, key->eventTypeIndex, 0);
-				key->globalCallbackPool = (eOCT_pool*)eOCT_pool_access(&iOCT_globals_inst.globalEvents.callbackPools, key->eventTypeIndex, 0);
+				key->globalEventPool = &iOCT_globals_inst.globalEvents;
+				key->globalCallbackPool = (eOCT_pool*)eOCT_pool_access(&iOCT_globals_inst.globalEventCallbacks, key->eventTypeIndex, 0);
 			}
 		}
 
@@ -430,6 +273,7 @@ static void iOCT_registry_buildGlobalKeys() {
 
 	}
 }
+
 static void iOCT_registry_distributeFields() {
 	eOCT_pool systemPool = iOCT_registry_inst.systems_free;
 	eOCT_systemDescription* systemArray = (eOCT_systemDescription*)systemPool.array;
@@ -448,7 +292,7 @@ static void iOCT_registry_distributeFields() {
 			eOCT_fieldRequest* request = &requestArray[requestCtr];
 			eOCT_fieldDescription match;
 
-			eOCT_fieldTicket* ticket = request->ticketCache;
+			eOCT_fieldTicket* ticket = request->ticketDestination;
 			if (iOCT_registry_findField(request->name, &match) && request->providerType == match.providerType) {	// if there is a match
 				ticket->name = match.name;
 				ticket->type = match.type;
@@ -458,16 +302,20 @@ static void iOCT_registry_distributeFields() {
 				ticket->providerTypeIndex = match.providerIndex_reg;
 				ticket->globalPool = iOCT_registry_findGlobalPool(match);
 
+				ticket->providerOnWriteCallback = match.providerUpdateCallback_opt;	//
+
 				request->fulfilled_reg = true;
 				request->global_reg = match.global_reg;
 				request->fieldOffset_reg = match.offset;
 				request->providerIndex_reg = match.providerIndex_reg;
-				if (request->groupName_opt) {
-					eOCT_pool_addEntryNew(&iOCT_registry_inst.fieldGroups_free, request, NULL);
+
+				if (request->subscriptionCallback_opt) {
+					assert(ticket->providerType == eOCT_FIELDPROVIDER_EVENT);
+					iOCT_globals_registerCallback(ticket->providerTypeIndex, request->subscriptionCallback_opt);
 				}
 			}
 			else {
-				//printf("Failed to find existing field '%s'\n", request->name);
+				printf("Failed to find existing field '%s'\n", request->name);
 				request->fulfilled_reg = false;
 				if (!request->optional) {
 					iOCT_registry_inst.success = false;
@@ -476,45 +324,27 @@ static void iOCT_registry_distributeFields() {
 		}
 	}
 }
-static void iOCT_registry_checkGroups() {
-	eOCT_pool* grouped = &iOCT_registry_inst.fieldGroups_free;
 
-	for (OCT_index requestCtr = 0; requestCtr < grouped->count; requestCtr++) {
-		eOCT_fieldRequest* request = eOCT_pool_access(grouped, requestCtr, 0);
-		if (request->groupStatus_reg != GROUP_UNSET) {
-			continue;
-		}
-		eOCT_dataPattern sourceType = request->providerType;
-		OCT_index sourceIndex = request->providerIndex_reg;
+#pragma region helpers
+bool iOCT_registry_findField(const char* fieldName, eOCT_fieldDescription* fieldOut) {
+	eOCT_pool* fields = &iOCT_registry_inst.fields;
+	//printf("Number of fields in registry: %d\n", fields->count);
+	eOCT_fieldDescription* fieldArray = (eOCT_fieldDescription*)fields->array;
+	eOCT_fieldDescription targetField;
+	int fieldCtr = 0;
 
-		// actually check every group member
-		int groupStatus = GROUP_SUCCESS;
-		for (OCT_index searchCtr = requestCtr; searchCtr < grouped->count; searchCtr++) {
-			eOCT_fieldRequest* groupMember = eOCT_pool_access(grouped, searchCtr, 0);
-			if (groupMember->groupStatus_reg ||
-				(strcmp(request->groupName_opt, groupMember->groupName_opt) != 0)) {
-				// printf("%s %s are different groups or already grouped\n", request->groupName_opt, groupMember.groupName_opt);
-				continue;
+	for (fieldCtr = 0; fieldCtr < fields->count; fieldCtr++) {		// check every field in the registry
+		targetField = fieldArray[fieldCtr];
+		if (strcmp(targetField.name, fieldName) == 0 && targetField.providerType == targetField.providerType) {
+			if (fieldOut) {
+				*fieldOut = targetField;
 			}
-			if (sourceType != groupMember->providerType || sourceIndex != groupMember->providerIndex_reg) {
-				groupStatus = GROUP_FAILED;
-			}
+			return true;
 		}
-
-		// mark all as grouped if success
-		if (groupStatus == GROUP_FAILED) {
-			iOCT_registry_inst.success = false;
-		}
-		for (OCT_index searchCtr = 0; searchCtr < grouped->count; searchCtr++) {
-			eOCT_fieldRequest* groupMember = eOCT_pool_access(grouped, searchCtr, 0);
-			if (strcmp(request->groupName_opt, groupMember->groupName_opt) != 0) {
-				continue;
-			}
-			groupMember->groupStatus_reg = groupStatus;
-		}
-		request->groupStatus_reg = groupStatus;
 	}
+	return false;
 }
+
 static eOCT_pool* iOCT_registry_findGlobalPool(eOCT_fieldDescription field) {
 	if (!field.global_reg) {
 		return NULL;
@@ -522,15 +352,15 @@ static eOCT_pool* iOCT_registry_findGlobalPool(eOCT_fieldDescription field) {
 
 	eOCT_pool* pool;
 	switch (field.providerType) {
-	case eOCT_DATAPATTERN_COMPONENT:
+	case eOCT_FIELDPROVIDER_COMPONENT:
 		return NULL;
-	case eOCT_DATAPATTERN_DATAPOOL:
+	case eOCT_FIELDPROVIDER_DATAPOOL:
 		pool = &((eOCT_mappedPool*)iOCT_globals_inst.globalDataPools.array)[field.providerIndex_reg].pool;
-		return NULL;
-	case eOCT_DATAPATTERN_EVENT:
-		pool = &((eOCT_pool*)iOCT_globals_inst.globalEvents.eventPools.array)[field.providerIndex_reg];
 		break;
-	case eOCT_DATAPATTERN_SINGLE:
+	case eOCT_FIELDPROVIDER_EVENT:
+		pool = &iOCT_globals_inst.globalEvents;
+		break;
+	case eOCT_FIELDPROVIDER_SINGLE:
 		pool = &iOCT_globals_inst.globalSingles;
 		break;
 	default:

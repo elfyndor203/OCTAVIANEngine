@@ -9,8 +9,8 @@
 
 OCT_BUTTON iOCT_glfwToOCTButtonKeyMap[GLFW_KEY_LAST + GLFW_MOUSE_BUTTON_LAST + 2];
 
-OCT_BUTTON iOCT_getOCTButtonFromGLFW(int glfwKeyCode, bool mouse) {
-    return iOCT_glfwToOCTButtonKeyMap[glfwKeyCode + (mouse * iOCT_GLFW_MOUSE_BUTTONS_OFFSET)];
+OCT_BUTTON iOCT_getOCTButtonFromGLFW(int glfwKeyCode, bool isMouseButton) {
+    return iOCT_glfwToOCTButtonKeyMap[glfwKeyCode + (isMouseButton * iOCT_GLFW_MOUSE_BUTTONS_OFFSET)];
 }
 
 OCT_vec2 OCT_cursor_readPosContext(OCT_global context) {

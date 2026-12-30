@@ -23,6 +23,9 @@ struct iOCT_inputSystem {
     float mouseScrollDelta;
 
     eOCT_pool buttonStates;
+
+    eOCT_fieldTicket buttonPressTicket;
+    eOCT_fieldTicket buttonReleaseTicket;
 };
 
 extern iOCT_inputSystem iOCT_inputSystem_inst;

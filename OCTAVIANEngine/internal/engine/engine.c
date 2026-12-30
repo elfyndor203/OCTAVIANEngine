@@ -41,7 +41,7 @@ void OCT_engine_init() {
     init_OCT_ECS_build();
     init_OCT_globals_build();
 
-    init_OCT_registry_distributeTickets();
+    init_OCT_registry_distributeAccess();
     init_OCT_registry_summary();
 
     init_OCT_registry_initAllSystems();

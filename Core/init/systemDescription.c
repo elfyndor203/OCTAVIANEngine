@@ -7,7 +7,7 @@ void init_system_register_CORE() {
     eOCT_componentDescription entityMeta = {
         .name = "entityMeta",
         .entityHandleValueOffset = offsetof(iOCT_entityMeta, entity),
-        .keyCacheLocation = &iOCT_ECS_inst.entityMetaKey,
+        .keyDestination = &iOCT_ECS_inst.entityMetaKey,
         .providedFields = eOCT_POOL_EMPTY,
         .rootAttachmentFx = NULL,
         .sort = false,
@@ -25,5 +25,5 @@ void init_system_register_CORE() {
         .requestedFields = eOCT_POOL_EMPTY,
     };
 
-    eOCT_registry_registerSystem(systemDescription);
+    eOCT_system_register(systemDescription);
 }

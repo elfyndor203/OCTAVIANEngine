@@ -2,92 +2,36 @@
 #include "OCT_Core_eng.h"
 
 #include "inputSystem_int.h"
+#include "input/inputs_int.h"
 #include "interact/interactBox2D_int.h"
 
-void system_register_INPUT() {
-    eOCT_fieldRequest key = {
-        .name = "PUBLIC_FIELD_glfwKeys",
-        .type = eOCT_TYPE_INT64,
-        .optional = false,
-        .ticketCache = &iOCT_inputSystem_inst.keyTicket,
-        .providerType = eOCT_DATAPATTERN_EVENT
-    };
-    eOCT_fieldRequest keyPress = {
-        .name = "PUBLIC_FIELD_glfwKeyPress",
-        .type = eOCT_TYPE_BOOL8,
-        .optional = false,
-        .ticketCache = &iOCT_inputSystem_inst.keyPressTicket,
-        .providerType = eOCT_DATAPATTERN_EVENT
-    };
-    eOCT_fieldRequest keyRelease = {
-        .name = "PUBLIC_FIELD_glfwKeyRelease",
-        .type = eOCT_TYPE_BOOL8,
-        .optional = false,
-        .ticketCache = &iOCT_inputSystem_inst.keyReleaseTicket,
-        .providerType = eOCT_DATAPATTERN_EVENT,
-    };
-    eOCT_fieldRequest mouseButton = {
-        .name = "PUBLIC_FIELD_glfwMouseButton",
-        .type = eOCT_TYPE_INT64,
-        .optional = false,
-        .ticketCache = &iOCT_inputSystem_inst.mouseButtonTicket,
-        .providerType = eOCT_DATAPATTERN_EVENT,
-        .groupName_opt = "mouseButtons"
-    };
-    eOCT_fieldRequest mouseButtonPress = {
-        .name = "PUBLIC_FIELD_glfwMouseButtonPress",
-        .type = eOCT_TYPE_BOOL8,
-        .optional = false,
-        .ticketCache = &iOCT_inputSystem_inst.mouseButtonPressTicket,
-        .providerType = eOCT_DATAPATTERN_EVENT,
-        .groupName_opt = "mouseButtons"
-    };
-    eOCT_fieldRequest mouseButtonRelease = {
-        .name = "PUBLIC_FIELD_glfwMouseButtonRelease",
-        .type = eOCT_TYPE_BOOL8,
-        .optional = false,
-        .ticketCache = &iOCT_inputSystem_inst.mouseButtonReleaseTicket,
-        .providerType = eOCT_DATAPATTERN_EVENT,
-        .groupName_opt = "mouseButtons"
-    };
-    // eOCT_fieldRequest mouseMoveX = {
-    //     .name = "glfwMouseXPos",
-    //     .type = eOCT_DATATYPE_FLOAT32,
-    //     .optional = false,
-    //     .ticketCache = &iOCT_inputSystem_inst.mousePositionXTicket,
-    //     .providerType = eOCT_DATAPATTERN_EVENT
-    // };
-    // eOCT_fieldRequest mouseMoveY = {
-    //     .name = "glfwMouseYPos",
-    //     .type = eOCT_DATATYPE_FLOAT32,
-    //     .optional = false,
-    //     .ticketCache = &iOCT_inputSystem_inst.mousePositionYTicket,
-    //     .providerType = eOCT_DATAPATTERN_EVENT
-    // };
-    eOCT_fieldRequest mouseScroll = {
-        .name = "PUBLIC_FIELD_glfwMouseScrollDelta",
-        .type = eOCT_TYPE_FLOAT32,
-        .optional = false,
-        .ticketCache = &iOCT_inputSystem_inst.mouseScrollTicket,
-        .providerType = eOCT_DATAPATTERN_EVENT
-    };
-    // eOCT_fieldRequest activeCamera = {
-    //     .name = "screenToWorldMatrix",
-    //     .type = eOCT_DATATYPE_MAT3,
-    //     .optional = false,
-    //     .ticketCache = &iOCT_inputSystem_inst.cameraMatrixTicket
-    // };
-    eOCT_fieldRequest deltaTime = {
-        .name = "PUBLIC_FIELD_deltaFrameTime",
-        .type = eOCT_TYPE_DOUBLE64,
-        .optional = false,
-        .ticketCache = &iOCT_inputSystem_inst.deltaTimeTicket,
-        .providerType = eOCT_DATAPATTERN_SINGLE
-    };
+void TEMP_OCT_keyEventCallback(void* dataLoc) {
+    OCT_BUTTON* button = (OCT_BUTTON*)dataLoc;
+    printf("Button pressed!!!!! Value: %d\n", *(int*)dataLoc);
+}
 
+void system_register_INPUT() {
+    eOCT_fieldRequest buttonPress = eOCT_field_requestSubscribe("octButtonPress",eOCT_TYPE_BUTTON,
+                                                                eOCT_FIELDPROVIDER_EVENT, true, false,
+                                                                &iOCT_inputSystem_inst.buttonPressTicket,
+                                                                iOCT_input_keyPressCallback);
+
+    eOCT_fieldRequest buttonRelease = eOCT_field_requestSubscribe("octButtonRelease",eOCT_TYPE_BUTTON,
+                                                                  eOCT_FIELDPROVIDER_EVENT, true, false,
+                                                                  &iOCT_inputSystem_inst.buttonReleaseTicket,
+                                                                  iOCT_input_keyReleaseCallback);
+
+    eOCT_fieldRequest mouseScroll = eOCT_field_requestSubscribe("octMouseScrollDelta",eOCT_TYPE_FLOAT32,
+                                                                eOCT_FIELDPROVIDER_EVENT, true, false,
+                                                                &iOCT_inputSystem_inst.mouseScrollTicket,
+                                                                iOCT_input_mouseScrollCallback);
+
+    eOCT_fieldRequest deltaTime = eOCT_field_requestRead("deltaFrameTime", eOCT_TYPE_DOUBLE64,
+                                                         eOCT_FIELDPROVIDER_SINGLE, true, false,
+                                                         &iOCT_inputSystem_inst.deltaTimeTicket);
     eOCT_componentDescription interactBox = {
         .name = "interactBox",
-        .keyCacheLocation = &iOCT_inputSystem_inst.interactBoxKey,
+        .keyDestination = &iOCT_inputSystem_inst.interactBoxKey,
         .providedFields = eOCT_POOL_EMPTY,
         .entityHandleValueOffset = offsetof(iOCT_interactBox2D, entity),
         .sort = true,
@@ -100,9 +44,10 @@ void system_register_INPUT() {
         .providedComponents = eOCT_generateComponentDescriptionPool(1, interactBox, eOCT_END_COMPONENTS),
         .providedDataPools = eOCT_POOL_EMPTY,
         .providedEvents = eOCT_POOL_EMPTY,
-        .requestedFields = eOCT_generateFieldRequestPool(8, key, keyPress, keyRelease, mouseButton, mouseButtonPress, mouseButtonRelease, mouseScroll, deltaTime, eOCT_END_REQUESTS),
+        .providedSingles = eOCT_POOL_EMPTY,
+        .requestedFields = eOCT_generateFieldRequestPool(4, buttonPress, buttonRelease, mouseScroll, deltaTime, eOCT_END_REQUESTS),
         .systemInitFx = system_init_INPUT
     };
 
-    iOCT_inputSystem_inst.systemID = eOCT_registry_registerSystem(inputSystem);
+    iOCT_inputSystem_inst.systemID = eOCT_system_register(inputSystem);
 }

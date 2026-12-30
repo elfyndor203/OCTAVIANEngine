@@ -1,6 +1,8 @@
-#include "../../../engine/registry/fields/fields_eng.h"
+#include "registry/fields/fields_eng.h"
+#include "registry/fields/fields_int.h"
 
 #include "registry/registry_eng.h"
+#include "registry/registry_int.h"
 
 #include <stdbool.h>
 #include <string.h>
@@ -8,6 +10,7 @@
 #include <inttypes.h>
 #include <assert.h>
 #include <stdarg.h>
+#include <stdlib.h>
 
 #include "ECS/ECS_int.h"
 #include "ECS/entityContexts/entityContexts_int.h"
@@ -86,35 +89,6 @@ eOCT_pool eOCT_generateFieldRequestPool(OCT_index total, eOCT_fieldRequest reque
 	return pool;
 }
 
-eOCT_pool* eOCT_field_getSourcePool(OCT_global contextHandle, eOCT_fieldTicket fieldTicket) {
-	if (fieldTicket.global && fieldTicket.globalPool) {
-		return fieldTicket.globalPool;
-	}
-
-	if (fieldTicket.providerType == eOCT_DATAPATTERN_COMPONENT) {
-		iOCT_entityContext* context = iOCT_entityContext_get(contextHandle.objectID);
-		eOCT_pool* componentPool = &((eOCT_pool*)context->components.array)[fieldTicket.providerTypeIndex];
-		return componentPool;
-	}
-
-	if (fieldTicket.providerType == eOCT_DATAPATTERN_DATAPOOL) {
-		OCT_ERROR_LOG(OCT_EXIT_NOT_YET_IMPLEMENTED, "Data pools are being updated\n");
-		return NULL;
-	}
-
-	if (fieldTicket.providerType == eOCT_DATAPATTERN_EVENT) {
-		OCT_ERROR_LOG(OCT_EXIT_NOT_YET_IMPLEMENTED, "Context events not yet implemented");
-		return NULL;
-	}
-
-	if (fieldTicket.providerType == eOCT_DATAPATTERN_SINGLE) {
-		OCT_ERROR_LOG(OCT_EXIT_NOT_YET_IMPLEMENTED, "Context singles are not yet implemented\n");
-		return NULL;
-	}
-
-	return NULL;
-}
-
 void* eOCT_field_read(eOCT_fieldTicket fieldTicket, OCT_index entryIndex, OCT_global contextHandle) {
 	eOCT_pool* sourcePool;
 	OCT_index actualIndex;
@@ -122,10 +96,10 @@ void* eOCT_field_read(eOCT_fieldTicket fieldTicket, OCT_index entryIndex, OCT_gl
 		sourcePool = fieldTicket.globalPool;
 	}
 	else {
-		sourcePool = eOCT_field_getSourcePool(contextHandle, fieldTicket);
+		sourcePool = iOCT_field_getSourcePool(contextHandle, fieldTicket);
 	}
 
-	if (fieldTicket.providerType == eOCT_DATAPATTERN_SINGLE) {
+	if (fieldTicket.providerType == eOCT_FIELDPROVIDER_SINGLE) {
 		actualIndex = fieldTicket.providerTypeIndex;
 	}
 	else if (entryIndex == OCT_INDEX_NULL) {
@@ -137,4 +111,85 @@ void* eOCT_field_read(eOCT_fieldTicket fieldTicket, OCT_index entryIndex, OCT_gl
 	}
 	void* fieldLoc = eOCT_pool_access(sourcePool, actualIndex, fieldTicket.offsetFromStruct);
 	return fieldLoc;
+}
+
+// void* TEMP_OCT_FIELDS_RESERVE_WRITE_ADDRESS() {
+// 	void* writerLoc = malloc(sizeof(void*));	// writerLoc is the address of a void*
+// 	memset(writerLoc, 0, sizeof(void*));	// wipe writerLoc
+// 	return writerLoc;
+// }
+
+void* TEMP_OCT_field_startWrite(eOCT_fieldTicket ticket) {
+	assert(ticket.global && ticket.providerType == eOCT_FIELDPROVIDER_SINGLE);
+	assert(iOCT_registry_inst.TEMP_OCT_WRITER == (void*)0);
+
+	iOCT_registry_inst.TEMP_OCT_WRITER = eOCT_field_read(ticket, 0, OCT_GLOBAL_NULL);
+	return iOCT_registry_inst.TEMP_OCT_WRITER;
+}
+
+void TEMP_OCT_field_endWrite(eOCT_fieldTicket ticket, void* dataLoc) {
+	assert(dataLoc == iOCT_registry_inst.TEMP_OCT_WRITER);
+
+	if (ticket.providerOnWriteCallback) {
+		ticket.providerOnWriteCallback(dataLoc);
+	}
+
+	iOCT_registry_inst.TEMP_OCT_WRITER = (void*)0;	// clear the writer after calling onWrite to protect against chain writes (for now)
+}
+
+eOCT_fieldRequest eOCT_field_requestRead(const char* name, eOCT_dataTypes type, eOCT_fieldProvider providerType, bool global, bool optional, eOCT_fieldTicket* ticketDestination) {
+	if ((providerType == eOCT_FIELDPROVIDER_COMPONENT && global) ||
+		(providerType == eOCT_FIELDPROVIDER_EVENT) ||
+		(providerType == eOCT_FIELDPROVIDER_DATAPOOL)) {
+		OCT_ERROR_LOG(OCT_EXIT_INVALID_ARGUMENT, "Invalid combination of READ request provider, access level, and scope");
+	}
+
+	eOCT_fieldRequest request = {
+		.name = name,
+		.providerType = providerType,
+		.optional = optional,
+		.type = type,
+		.access = eOCT_FIELD_ACCESS_READ,
+		.ticketDestination = ticketDestination,
+		.subscriptionCallback_opt = (void*)0
+	};
+	return request;
+}
+
+eOCT_fieldRequest eOCT_field_requestWrite(const char* name, eOCT_dataTypes type, eOCT_fieldProvider providerType, bool global, bool optional, eOCT_fieldTicket* ticketDestination) {
+	if ((providerType == eOCT_FIELDPROVIDER_COMPONENT && global) ||
+		(providerType == eOCT_FIELDPROVIDER_EVENT) ||
+		(providerType == eOCT_FIELDPROVIDER_DATAPOOL)) {
+		OCT_ERROR_LOG(OCT_EXIT_INVALID_ARGUMENT, "Invalid combination of WRITE request provider, access level, and scope");
+	}
+
+	eOCT_fieldRequest request = {
+		.name = name,
+		.providerType = providerType,
+		.optional = optional,
+		.type = type,
+		.access = eOCT_FIELD_ACCESS_WRITE,
+		.ticketDestination = ticketDestination,
+		.subscriptionCallback_opt = (void*)0
+	};
+	return request;
+}
+
+eOCT_fieldRequest eOCT_field_requestSubscribe(const char* name, eOCT_dataTypes type, eOCT_fieldProvider providerType, bool global, bool optional, eOCT_fieldTicket* ticketDestination, eOCT_providerCallback callback) {
+	if ((providerType == eOCT_FIELDPROVIDER_COMPONENT && global) ||
+		(providerType == eOCT_FIELDPROVIDER_DATAPOOL) ){
+		OCT_ERROR_LOG(OCT_EXIT_INVALID_ARGUMENT, "Invalid combination of SUBSCRIBE request provider, access level, and scope");
+	}
+	assert(callback && "Callback not provided");
+
+	eOCT_fieldRequest request = {
+		.name = name,
+		.providerType = providerType,
+		.optional = optional,
+		.type = type,
+		.access = eOCT_FIELD_ACCESS_SUBSCRIBE,
+		.ticketDestination = ticketDestination,
+		.subscriptionCallback_opt = callback
+	};
+	return request;
 }

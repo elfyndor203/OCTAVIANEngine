@@ -4,7 +4,7 @@ void init_system_register_CORE();
 
 void init_OCT_memoryManager_init();
 void init_OCT_registry_init();
-void init_OCT_registry_distributeTickets();
+void init_OCT_registry_distributeAccess();
 void init_OCT_ECS_init();
 void init_OCT_ECS_build();
 void init_OCT_resources_init();

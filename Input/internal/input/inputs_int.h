@@ -12,9 +12,10 @@ struct iOCT_buttonState {
     bool updatedThisFrame;
 };
 
-void iOCT_input_keyCallback(OCT_index eventIndex);
+void iOCT_input_keyPressCallback(void* fieldLoc);
+void iOCT_input_keyReleaseCallback(void* fieldLoc);
 void iOCT_input_mouseButtonCallback(OCT_index eventIndex);
 // void iOCT_input_mouseMoveCallback(OCT_index eventIndex);
-void iOCT_input_mouseScrollCallback(OCT_index eventIndex);
+void iOCT_input_mouseScrollCallback(void* fieldLoc);
 
 void iOCT_button_updateState(OCT_BUTTON button, OCT_buttonStates pressOrRelease);

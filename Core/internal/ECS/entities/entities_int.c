@@ -8,7 +8,7 @@
 #include "ECS/ECS_int.h"
 #include "ECS/entityContexts/entityContexts_int.h"
 #include "registry/registry_int.h"
-#include "ECS/dataPatterns/components/components_int.h"
+#include "registry/fieldProviders/components/components_int.h"
 
 OCT_local iOCT_entity_new(iOCT_entityContext* context) {
 	OCT_index newIndex;
