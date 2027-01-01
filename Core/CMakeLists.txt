@@ -87,6 +87,7 @@ add_library(Core STATIC
         internal/registry/fieldProviders/singles/singles_eng.c
         internal/registry/fieldProviders/singles/singles_int.c
         internal/registry/fieldProviders/singles/singles_int.h
+        engine/utilities/accumulator_eng.h
 )
 
 target_include_directories(Core
